@@ -5,37 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="首爾家庭行" />
-  <meta name="theme-color" content="#1b365d" />
-  <title>首爾冬季家庭旅行｜2027/01/22 – 01/26</title>
+  <meta name="apple-mobile-web-app-title" content="首爾手帳行" />
+  <meta name="theme-color" content="#faf6ee" />
+  <title>首爾冬季家庭旅行手帳｜2027/01/22 – 01/26</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f6f2;
-      --surface: #ffffff;
-      --surface-soft: #f2f4f8;
-      --text: #1c2430;
-      --text-muted: #5a6577;
-      --border: #e5e7eb;
-      --primary: #264973;
-      --primary-light: #e8eff8;
-      --accent: #d96b43;
-      --accent-light: #fdf0eb;
-      --ok: #1f7a5c;
-      --ok-light: #e6f5ef;
-      --warn: #b45309;
-      --warn-light: #fef3c7;
-      --ice: #0369a1;
-      --ice-light: #e0f2fe;
-      --kpop: #7048c6;
-      --kpop-light: #f2ecfe;
+      --paper: #faf6ee;
+      --paper-dot: #dfd5c5;
+      --card: #fffdf9;
+      --card-soft: #f5efe4;
+      --ink: #382f29;
+      --ink-muted: #76685e;
+      --border: #e6dccd;
+      --cedar: #496b5c;
+      --cedar-light: #e8f1ec;
+      --terracotta: #c86446;
+      --terracotta-light: #fbece6;
+      --honey: #b97a26;
+      --honey-light: #fef4dd;
+      --winter: #487091;
+      --winter-light: #e7f1f8;
+      --lavender: #7b5da6;
+      --lavender-light: #f3ecfb;
       --naver: #03c75a;
-      --naver-dark: #02a84b;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 4px 20px rgba(20, 34, 58, 0.06);
+      --naver-dark: #02a54a;
+      --gmap: #3b78e7;
+      --gmap-dark: #2a63cc;
+      --radius: 18px;
+      --radius-sm: 11px;
+      --shadow: 0 6px 22px rgba(72, 54, 38, 0.07);
+      --shadow-sm: 0 2px 10px rgba(72, 54, 38, 0.05);
     }
 
     * {
@@ -44,13 +46,33 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 0.9px, transparent 0.9px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .container, .journal-hero, .cover-sheet, .card, .budget-section, .budget-table-wrap,
+    .hero-grid > *, .day-banner-grid > *, .grid-2 > *, .split-grid > *, .tl-item {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, .journal-font {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
     }
 
     a {
@@ -58,110 +80,181 @@
       text-decoration: none;
     }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #1b365d 0%, #2d5584 55%, #476d99 100%);
-      color: #ffffff;
-      padding: 36px 20px 28px;
+    /* Top Header / Journal Cover */
+    .journal-hero {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 26px 16px 18px;
+    }
+
+    .cover-sheet {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
     }
 
-    .hero::after {
-      content: "";
+    /* Washi tape decorative strip */
+    .washi-tape {
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
-                  radial-gradient(circle at 12% 85%, rgba(217, 107, 67, 0.22) 0%, transparent 42%);
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 132px;
+      height: 24px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(200, 100, 70, 0.25),
+        rgba(200, 100, 70, 0.25) 8px,
+        rgba(250, 246, 238, 0.7) 8px,
+        rgba(250, 246, 238, 0.7) 16px
+      );
+      border-left: 1px dashed rgba(200, 100, 70, 0.3);
+      border-right: 1px dashed rgba(200, 100, 70, 0.3);
       pointer-events: none;
     }
 
-    .hero-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: center;
     }
 
     .hero-eyebrow {
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.88;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      background: var(--terracotta-light);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .hero h1 {
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
+    .cover-sheet h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.35rem);
       font-weight: 700;
-      letter-spacing: -0.01em;
+      color: var(--ink);
       line-height: 1.25;
+      letter-spacing: 0.02em;
     }
 
-    .hero-sub {
+    .hero-date {
       margin-top: 8px;
-      font-size: 0.95rem;
-      opacity: 0.9;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .countdown-box {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .stamp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stamp-box {
+      background: var(--card-soft);
+      border: 1.5px dashed #d3c3ad;
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 10px 14px;
+      min-width: 112px;
       text-align: center;
-      min-width: 140px;
     }
 
-    .countdown-num {
-      font-size: 1.55rem;
+    .stamp-box.highlight {
+      background: var(--cedar-light);
+      border-color: #9bb8aa;
+    }
+
+    .stamp-val {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.32rem;
       font-weight: 700;
+      color: var(--cedar);
       line-height: 1.15;
     }
 
-    .countdown-label {
-      font-size: 0.78rem;
-      opacity: 0.88;
+    .stamp-box:not(.highlight) .stamp-val {
+      color: var(--terracotta);
+    }
+
+    .stamp-lbl {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    .hero-pills {
+    .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
+      gap: 7px;
+      margin-top: 16px;
     }
 
-    .hero-pill {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 12px;
+    .hero-tag {
+      background: #f8f2e8;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.8rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* Sticky Nav */
+    /* Polaroid photo frame */
+    .polaroid {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 8px 24px rgba(72, 54, 38, 0.1);
+      transform: rotate(0.8deg);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: var(--card-soft);
+    }
+
+    .polaroid-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Sticky Tab Navigation */
     .nav-wrap {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(247, 246, 242, 0.92);
+      z-index: 60;
+      background: rgba(250, 246, 238, 0.94);
       backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
@@ -170,9 +263,17 @@
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+      }
     }
 
     .nav-inner::-webkit-scrollbar {
@@ -181,41 +282,53 @@
 
     .tab-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--cedar);
+      color: var(--cedar);
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--cedar);
+      border-color: var(--cedar);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(38, 73, 115, 0.24);
+      box-shadow: 0 4px 12px rgba(73, 107, 92, 0.28);
     }
 
-    /* Main Container */
+    .tab-btn.budget-jump {
+      border-color: #e4b7a8;
+      color: var(--terracotta);
+      background: var(--terracotta-light);
+    }
+
+    .tab-btn.budget-jump:hover {
+      background: var(--terracotta);
+      color: #ffffff;
+      border-color: var(--terracotta);
+    }
+
+    /* Container */
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 16px 0;
+      padding: 20px 16px 0;
     }
 
-    /* Search & Filter Bar */
+    /* Search & Filter Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -233,27 +346,27 @@
     .search-box input {
       width: 100%;
       padding: 10px 14px 10px 38px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
       font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
+      font-size: 0.9rem;
+      color: var(--ink);
       outline: none;
       transition: border-color 0.15s;
     }
 
     .search-box input:focus {
-      border-color: var(--primary);
+      border-color: var(--cedar);
     }
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.95rem;
-      opacity: 0.55;
+      font-size: 0.92rem;
+      opacity: 0.6;
       pointer-events: none;
     }
 
@@ -264,48 +377,50 @@
     }
 
     .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
       font-family: inherit;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
+    .chip-btn:hover {
+      border-color: var(--cedar);
+    }
+
     .chip-btn.active {
-      background: var(--warn-light);
-      border-color: #f59e0b;
-      color: var(--warn);
-      font-weight: 600;
+      background: var(--honey-light);
+      border-color: #d9a043;
+      color: var(--honey);
     }
 
     .chip-btn.kpop-active {
-      background: var(--kpop-light);
-      border-color: var(--kpop);
-      color: var(--kpop);
-      font-weight: 600;
+      background: var(--lavender-light);
+      border-color: var(--lavender);
+      color: var(--lavender);
     }
 
-    /* Section visibility */
+    /* Panels */
     .panel {
       display: none;
-      animation: fadeIn 0.2s ease;
+      animation: fadeUp 0.22s ease;
     }
 
     .panel.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Grids */
+    /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -314,11 +429,11 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
     .card-header {
@@ -330,28 +445,33 @@
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.08rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      color: var(--ink);
     }
 
     .section-heading {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
-      margin: 6px 0 14px;
+      margin: 4px 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      color: var(--ink);
     }
 
     .section-sub {
-      font-size: 0.86rem;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.84rem;
       font-weight: 400;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
     /* Badges */
@@ -366,25 +486,82 @@
       white-space: nowrap;
     }
 
-    .badge-ok { background: var(--ok-light); color: var(--ok); }
-    .badge-tbd { background: var(--warn-light); color: var(--warn); }
-    .badge-info { background: var(--primary-light); color: var(--primary); }
-    .badge-accent { background: var(--accent-light); color: var(--accent); }
-    .badge-ice { background: var(--ice-light); color: var(--ice); }
-    .badge-kpop { background: var(--kpop-light); color: var(--kpop); }
-    .badge-backup { background: #eef0f3; color: #4b5563; }
+    .badge-ok { background: var(--cedar-light); color: var(--cedar); }
+    .badge-tbd { background: var(--honey-light); color: var(--honey); }
+    .badge-info { background: var(--winter-light); color: var(--winter); }
+    .badge-accent { background: var(--terracotta-light); color: var(--terracotta); }
+    .badge-kpop { background: var(--lavender-light); color: var(--lavender); }
+    .badge-backup { background: #eeeae3; color: #675e56; }
 
-    /* Flight rows */
+    /* Overview Day Cards */
+    .day-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .day-summary-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .day-summary-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cedar);
+      box-shadow: var(--shadow);
+    }
+
+    .ds-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+    }
+
+    .ds-title {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 3px 0 5px;
+      color: var(--ink);
+    }
+
+    .ds-highlights {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .ds-dinner {
+      font-size: 0.76rem;
+      color: var(--cedar);
+      background: var(--cedar-light);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Flight & KV */
     .flight-leg {
-      background: var(--surface-soft);
-      border-radius: var(--radius-sm);
+      background: var(--card-soft);
+      border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 10px;
+      border: 1px solid #eadfce;
     }
 
-    .flight-leg:last-of-type {
-      margin-bottom: 0;
-    }
+    .flight-leg:last-of-type { margin-bottom: 0; }
 
     .flight-row {
       display: flex;
@@ -395,23 +572,17 @@
     }
 
     .flight-time {
-      font-size: 1.15rem;
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--cedar);
     }
 
     .flight-city {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
     }
 
-    .flight-arrow {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      text-align: center;
-    }
-
-    /* Key-value rows */
     .kv-list {
       display: flex;
       flex-direction: column;
@@ -425,78 +596,14 @@
       gap: 12px;
       padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
-    .kv-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .kv-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-label { color: var(--ink-muted); flex: 0 0 auto; font-size: 0.84rem; }
+    .kv-val { text-align: right; font-weight: 500; }
 
-    .kv-label {
-      color: var(--text-muted);
-      flex: 0 0 auto;
-      font-size: 0.85rem;
-    }
-
-    .kv-val {
-      text-align: right;
-      font-weight: 500;
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-naver {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--naver);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      transition: background 0.15s;
-    }
-
-    .btn-naver:hover {
-      background: var(--naver-dark);
-    }
-
-    .btn-copy {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .btn-copy:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-copy.copied {
-      background: var(--ok-light);
-      border-color: var(--ok);
-      color: var(--ok);
-    }
-
-    /* Booking table */
+    /* Bookings */
     .booking-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -504,9 +611,9 @@
     }
 
     .booking-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1.5px dashed #d7c9b6;
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -516,93 +623,133 @@
 
     .booking-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
     }
 
-    /* Day Header Banner */
+    /* Day Header with Watercolor Illustration */
     .day-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
       box-shadow: var(--shadow);
+    }
+
+    .day-banner-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: stretch;
+    }
+
+    .day-banner-grid.no-img {
+      grid-template-columns: 1fr;
+    }
+
+    .day-banner-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
     }
 
     .day-banner-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
     }
 
     .day-banner h2 {
-      font-size: 1.25rem;
+      font-size: 1.32rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink);
     }
 
     .day-note {
-      margin-top: 8px;
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--ink-muted);
+    }
+
+    .day-banner-img {
+      position: relative;
+      min-height: 165px;
+      background: var(--card-soft);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .day-banner-img img {
+      width: 100%;
+      height: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(72, 54, 38, 0.1);
     }
 
     /* Timeline */
     .timeline {
       position: relative;
-      padding-left: 26px;
+      padding-left: 28px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 9px;
-      top: 10px;
-      bottom: 10px;
+      left: 10px;
+      top: 12px;
+      bottom: 12px;
       width: 2px;
-      background: #d5dce6;
+      background: repeating-linear-gradient(
+        to bottom,
+        #cdbda8 0px,
+        #cdbda8 6px,
+        transparent 6px,
+        transparent 11px
+      );
     }
 
     .tl-item {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .tl-item::before {
       content: "";
       position: absolute;
-      left: -22px;
-      top: 22px;
-      width: 12px;
-      height: 12px;
+      left: -24px;
+      top: 24px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--primary);
+      background: var(--cedar);
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--cedar);
     }
 
-    .tl-item.is-food::before { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-    .tl-item.is-kpop::before { background: var(--kpop); box-shadow: 0 0 0 2px var(--kpop); }
+    .tl-item.is-food::before { background: var(--terracotta); box-shadow: 0 0 0 2px var(--terracotta); }
+    .tl-item.is-kpop::before { background: var(--lavender); box-shadow: 0 0 0 2px var(--lavender); }
     .tl-item.is-backup {
-      background: #fbfbfc;
+      background: #fcfaf6;
       border-style: dashed;
-      border-color: #cbd5e1;
+      border-color: #d6cab9;
     }
-    .tl-item.is-backup::before { background: #94a3b8; box-shadow: 0 0 0 2px #94a3b8; }
+    .tl-item.is-backup::before { background: #a89d91; box-shadow: 0 0 0 2px #a89d91; }
 
     .tl-head {
       display: flex;
@@ -613,28 +760,66 @@
     }
 
     .tl-time {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 2px 9px;
-      border-radius: 6px;
+      color: var(--cedar);
+      background: var(--cedar-light);
+      padding: 3px 10px;
+      border-radius: 8px;
     }
 
     .tl-title {
-      font-size: 1.05rem;
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.08rem;
       font-weight: 700;
+      color: var(--ink);
     }
 
     .tl-kr {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Structured Meta Row: Transport + Estimated Cost */
+    .tl-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      background: var(--card-soft);
+      border-radius: 12px;
+      border: 1px solid #ece2d4;
+      font-size: 0.84rem;
+    }
+
+    .meta-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .meta-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+      flex: 0 0 auto;
+    }
+
+    .meta-value {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .meta-value.cost {
+      color: var(--terracotta);
+      font-weight: 700;
     }
 
     .tl-desc {
       font-size: 0.9rem;
-      color: #2f3a4a;
+      color: #443a33;
     }
 
     .tl-desc ul {
@@ -645,70 +830,124 @@
       margin-bottom: 4px;
     }
 
-    /* Callout boxes */
+    /* Action Buttons (Google Maps + NAVER Map + Copy) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .btn-gmap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gmap);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+
+    .btn-gmap:hover { background: var(--gmap-dark); }
+
+    .btn-naver {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--naver);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.15s;
+    }
+
+    .btn-naver:hover { background: var(--naver-dark); }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-soft);
+      border: 1px solid #dfd3c2;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--cedar);
+      color: var(--cedar);
+    }
+
+    .btn-copy.copied {
+      background: var(--cedar-light);
+      border-color: var(--cedar);
+      color: var(--cedar);
+    }
+
+    /* Callouts */
     .callout {
       margin-top: 10px;
       padding: 10px 13px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-
-    .callout-warn {
-      background: var(--warn-light);
-      border-left: 3px solid #d97706;
-      color: #78350f;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.58;
     }
 
     .callout-info {
-      background: var(--primary-light);
-      border-left: 3px solid var(--primary);
-      color: #1e3a5f;
+      background: var(--cedar-light);
+      border-left: 3.5px solid var(--cedar);
+      color: #2f4b3f;
+    }
+
+    .callout-warn {
+      background: var(--honey-light);
+      border-left: 3.5px solid var(--honey);
+      color: #6b4714;
     }
 
     .callout-accent {
-      background: var(--accent-light);
-      border-left: 3px solid var(--accent);
-      color: #7c2d12;
+      background: var(--terracotta-light);
+      border-left: 3.5px solid var(--terracotta);
+      color: #7a3621;
     }
 
     .callout-ice {
-      background: var(--ice-light);
-      border-left: 3px solid var(--ice);
-      color: #0c4a6e;
-    }
-
-    .callout-kpop {
-      background: var(--kpop-light);
-      border-left: 3px solid var(--kpop);
-      color: #4c1d95;
+      background: var(--winter-light);
+      border-left: 3.5px solid var(--winter);
+      color: #244763;
     }
 
     /* Day Notes Box */
     .day-notes-card {
       margin-top: 16px;
-      background: #fdf6f0;
-      border: 1px solid #f5dcc8;
+      background: #fdf5eb;
+      border: 1.5px dashed #e2c5a6;
       border-radius: var(--radius);
       padding: 16px 18px;
       font-size: 0.88rem;
-      color: #4a3425;
+      color: #4f3a2a;
     }
 
     .day-notes-card h3 {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
       margin-bottom: 8px;
-      color: #8c3d1e;
+      color: var(--terracotta);
     }
 
-    .day-notes-card ul {
-      margin-left: 18px;
-    }
-
-    .day-notes-card li {
-      margin-bottom: 5px;
-    }
+    .day-notes-card ul { margin-left: 18px; }
+    .day-notes-card li { margin-bottom: 5px; }
 
     /* Parallel Split for Day 4 */
     .split-grid {
@@ -719,33 +958,25 @@
     }
 
     .split-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       padding: 14px;
-      background: var(--surface-soft);
+      background: var(--card-soft);
     }
 
-    .split-box.group-a {
-      border-top: 3px solid #0284c7;
-    }
-
-    .split-box.group-b {
-      border-top: 3px solid var(--kpop);
-      background: #faf7ff;
-    }
+    .split-box.group-a { border-top: 4px solid var(--winter); }
+    .split-box.group-b { border-top: 4px solid var(--lavender); background: #faf6fe; }
 
     .split-title {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     /* Checklist */
     .progress-bar-wrap {
-      background: #e5e7eb;
+      background: #ece3d5;
       border-radius: 999px;
       height: 8px;
       overflow: hidden;
@@ -753,7 +984,7 @@
     }
 
     .progress-bar-fill {
-      background: var(--ok);
+      background: var(--cedar);
       height: 100%;
       width: 0%;
       transition: width 0.25s ease;
@@ -770,171 +1001,312 @@
       align-items: flex-start;
       gap: 12px;
       padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .check-item:hover {
-      border-color: var(--primary);
-    }
+    .check-item:hover { border-color: var(--cedar); }
 
     .check-item input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin-top: 3px;
-      accent-color: var(--ok);
+      accent-color: var(--cedar);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .check-item.checked {
-      background: #f4faf7;
-      border-color: #b7e4d3;
+      background: #f2f7f4;
+      border-color: #b7d2c4;
     }
 
     .check-item.checked .check-text {
       text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
     .check-date {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--terracotta);
       margin-bottom: 2px;
     }
 
     /* Map Directory */
-    .map-group {
-      margin-bottom: 20px;
-    }
+    .map-group { margin-bottom: 20px; }
 
     .map-group-title {
-      font-size: 0.96rem;
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--cedar);
       margin-bottom: 10px;
       padding-left: 4px;
     }
 
     .map-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 10px;
     }
 
     .map-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       padding: 12px 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .map-card-left {
+    .map-card-top {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      min-width: 0;
     }
 
-    .map-card-left input {
+    .map-card-top input {
       margin-top: 4px;
       width: 16px;
       height: 16px;
-      accent-color: var(--naver);
+      accent-color: var(--cedar);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .map-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.35;
+    .map-name { font-size: 0.9rem; font-weight: 700; line-height: 1.35; }
+    .map-sub { font-size: 0.76rem; color: var(--ink-muted); }
+
+    /* ============================================================
+       BOTTOM BUDGET TRACKER (Always Visible)
+       ============================================================ */
+    .budget-section {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 2px dashed #d8cbb8;
     }
 
-    .map-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Overview Day Cards */
-    .day-summary-grid {
+    .budget-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .day-summary-card {
-      background: var(--surface);
+    .budget-kpi {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .budget-kpi.total {
+      background: linear-gradient(135deg, #496b5c 0%, #5c8170 100%);
+      color: #ffffff;
+      border-color: #496b5c;
+    }
+
+    .kpi-lbl {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .kpi-num {
+      font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      opacity: 0.82;
+      margin-top: 4px;
+    }
+
+    .rate-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 15px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+    }
+
+    .rate-input {
+      width: 72px;
+      padding: 4px 8px;
+      border: 1.5px solid #d5c7b5;
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .cat-bars {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .day-summary-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
+    .cat-bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 92px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
     }
 
-    .ds-date {
-      font-size: 0.8rem;
+    .cat-track {
+      background: #efe7da;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .cat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--terracotta);
+      transition: width 0.25s ease;
+    }
+
+    .budget-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+    }
+
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.86rem;
+    }
+
+    .budget-table th {
+      background: var(--card-soft);
+      color: var(--ink-muted);
       font-weight: 700;
-      color: var(--accent);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
     }
 
-    .ds-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin: 3px 0 6px;
-      color: var(--primary);
+    .budget-table td {
+      padding: 9px 12px;
+      border-bottom: 1px dashed var(--border);
+      vertical-align: middle;
     }
 
-    .ds-highlights {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+    .budget-table tr:last-child td { border-bottom: none; }
 
-    .ds-dinner {
-      font-size: 0.77rem;
-      color: var(--accent);
-      background: var(--accent-light);
-      padding: 4px 8px;
+    .budget-input-num {
+      width: 96px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--border);
       border-radius: 8px;
-      font-weight: 600;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      text-align: right;
+      color: var(--ink);
     }
 
-    /* Toast */
+    .budget-select {
+      padding: 5px 7px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .budget-del {
+      background: none;
+      border: none;
+      color: #b8a99a;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .budget-del:hover {
+      background: var(--terracotta-light);
+      color: var(--terracotta);
+    }
+
+    .add-budget-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .add-budget-form input,
+    .add-budget-form select {
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--cedar);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Toast & Empty */
     .toast {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1c2430;
+      background: var(--ink);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
-      z-index: 100;
+      z-index: 120;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
 
@@ -943,66 +1315,117 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .hidden-by-filter {
-      display: none !important;
-    }
+    .hidden-by-filter { display: none !important; }
 
     .empty-msg {
       text-align: center;
       padding: 28px 16px;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       font-size: 0.92rem;
-      background: var(--surface);
+      background: var(--card);
       border-radius: var(--radius);
-      border: 1px dashed var(--border);
+      border: 1.5px dashed var(--border);
       display: none;
     }
 
     .footer-meta {
-      margin-top: 36px;
+      margin-top: 32px;
       text-align: center;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
-    @media (max-width: 600px) {
-      .hero { padding: 26px 16px 22px; }
-      .countdown-box { width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 10px 14px; }
-      .timeline { padding-left: 20px; }
-      .timeline::before { left: 6px; }
-      .tl-item::before { left: -19px; width: 10px; height: 10px; }
-      .tl-item { padding: 14px; }
+    /* Responsive Mobile Layout */
+    @media (max-width: 780px) {
+      .hero-grid,
+      .day-banner-grid {
+        grid-template-columns: 1fr;
+      }
+      .polaroid {
+        transform: none;
+        order: -1;
+      }
+      .day-banner-img {
+        order: -1;
+        min-height: 150px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .journal-hero { padding: 14px 12px 12px; }
+      .container { padding: 16px 12px 0; }
+      .cover-sheet { padding: 16px 14px; border-radius: 18px; }
+      .stamp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .stamp-box { min-width: 0; padding: 8px 6px; }
+      .stamp-val { font-size: 1.05rem; }
+      .stamp-lbl { font-size: 0.68rem; }
+      .grid-2, .map-grid, .booking-grid, .split-grid, .budget-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .day-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .timeline { padding-left: 18px; }
+      .timeline::before { left: 5px; }
+      .tl-item::before { left: -18px; width: 10px; height: 10px; }
+      .tl-item { padding: 14px 13px; }
+      .tl-meta { grid-template-columns: minmax(0, 1fr); }
+      .card { padding: 15px 14px; }
+      .cat-bar-row { grid-template-columns: 62px 1fr 78px; font-size: 0.78rem; }
+      .budget-table-wrap { width: 100%; overflow-x: auto; }
     }
 
     @media print {
-      .nav-wrap, .toolbar, .btn-copy, .toast { display: none !important; }
+      .nav-wrap, .toolbar, .btn-copy, .toast, .add-budget-form, .budget-del { display: none !important; }
       .panel { display: block !important; margin-bottom: 24px; }
       body { background: #fff; padding-bottom: 0; }
-      .card, .tl-item, .day-banner { box-shadow: none; break-inside: avoid; }
+      .card, .tl-item, .day-banner, .cover-sheet { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
+  <!-- JOURNAL COVER HERO -->
+  <header class="journal-hero">
+    <div class="cover-sheet">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <div class="hero-grid">
         <div>
-          <div class="hero-eyebrow">❄️ SEOUL FAMILY TRIP｜5 天 4 夜</div>
-          <h1>首爾家庭旅行行程</h1>
-          <div class="hero-sub">2027 年 1 月 22 日（週五）至 1 月 26 日（週二）｜最後更新：2026-12-25</div>
+          <div class="hero-eyebrow">❄️ SEOUL FAMILY TRAVEL JOURNAL</div>
+          <h1>首爾家庭旅行手帳</h1>
+          <div class="hero-date">
+            <span>📅 2027 年 1 月 22 日（五）– 1 月 26 日（二）</span>
+            <span>｜最後更新 2026-12-25</span>
+          </div>
+
+          <div class="stamp-row">
+            <div class="stamp-box highlight">
+              <div class="stamp-val" id="countdownNum">-- 天</div>
+              <div class="stamp-lbl" id="countdownLabel">距離 1/22 出發</div>
+            </div>
+            <div class="stamp-box">
+              <div class="stamp-val">5 天 4 夜</div>
+              <div class="stamp-lbl">總旅程天數</div>
+            </div>
+            <div class="stamp-box">
+              <div class="stamp-val">2 大 2 小</div>
+              <div class="stamp-lbl">芃、妮（未滿 15 歲）</div>
+            </div>
+          </div>
+
+          <div class="hero-tags">
+            <span class="hero-tag">✈️ 長榮 BR146 / BR145（仁川 T1）</span>
+            <span class="hero-tag">🏨 Hotel The Botanik Sewoon Myeongdong</span>
+            <span class="hero-tag">💜 IVE · BABYMONSTER · aespa</span>
+            <span class="hero-tag">🎿 這趟不排滑雪</span>
+          </div>
         </div>
-        <div class="countdown-box" id="countdownBox">
-          <div class="countdown-num" id="countdownNum">--</div>
-          <div class="countdown-label" id="countdownLabel">距離出發</div>
-        </div>
-      </div>
-      <div class="hero-pills">
-        <span class="hero-pill">👨‍👩‍👧‍👧 2 大 2 小（芃、妮｜未滿 15 歲・不排滑雪）</span>
-        <span class="hero-pill">✈️ 長榮 BR146 / BR145（仁川 T1）</span>
-        <span class="hero-pill">🏨 Hotel The Botanik Sewoon Myeongdong</span>
-        <span class="hero-pill">💜 K-pop：IVE · BABYMONSTER · aespa</span>
+
+        <figure class="polaroid">
+          <img src="images/hero-seoul.jpg" alt="首爾冬日雪景與南山塔家庭旅行插畫" loading="eager" />
+          <figcaption class="polaroid-caption">Winter in Seoul · 2027.01.22 – 01.26</figcaption>
+        </figure>
       </div>
     </div>
   </header>
@@ -1010,15 +1433,16 @@
   <!-- STICKY NAV -->
   <nav class="nav-wrap" aria-label="行程分頁導覽">
     <div class="nav-inner" id="navTabs">
-      <button class="tab-btn active" data-tab="overview">📋 總覽與訂單</button>
-      <button class="tab-btn" data-tab="day1">D1 · 1/22 明洞</button>
-      <button class="tab-btn" data-tab="day2">D2 · 1/23 愛寶</button>
-      <button class="tab-btn" data-tab="day3">D3 · 1/24 南怡島</button>
-      <button class="tab-btn" data-tab="day4">D4 · 1/25 弘大</button>
-      <button class="tab-btn" data-tab="day5">D5 · 1/26 回程</button>
+      <button class="tab-btn active" data-tab="overview">📖 總覽</button>
+      <button class="tab-btn" data-tab="day1">Day 1 · 1/22</button>
+      <button class="tab-btn" data-tab="day2">Day 2 · 1/23</button>
+      <button class="tab-btn" data-tab="day3">Day 3 · 1/24</button>
+      <button class="tab-btn" data-tab="day4">Day 4 · 1/25</button>
+      <button class="tab-btn" data-tab="day5">Day 5 · 1/26</button>
       <button class="tab-btn" data-tab="all">🗓️ 全部天數</button>
-      <button class="tab-btn" data-tab="checklist">✅ 待辦與確認</button>
-      <button class="tab-btn" data-tab="maps">📍 NAVER Map</button>
+      <button class="tab-btn" data-tab="checklist">✅ 待辦確認</button>
+      <button class="tab-btn" data-tab="maps">📍 地圖集</button>
+      <a class="tab-btn budget-jump" href="#budget-section">💰 預算表</a>
     </div>
   </nav>
 
@@ -1027,25 +1451,26 @@
     <div class="toolbar" id="filterToolbar">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="search" id="searchInput" placeholder="搜尋景點、餐廳、訂單編號、地址、冰爪或待確認事項…" />
+        <input type="search" id="searchInput" placeholder="搜尋景點、餐廳、交通方式、訂單編號、冰爪或待確認…" />
       </div>
       <div class="toolbar-actions">
-        <button class="chip-btn" id="filterTbdBtn" title="僅顯示包含待確認的項目">⚠️ 只看待確認</button>
-        <button class="chip-btn" id="filterKpopBtn" title="僅顯示 K-pop 追星相關地點">💜 只看追星</button>
-        <button class="chip-btn" onclick="window.print()">🖨️ 列印</button>
+        <button class="chip-btn" id="filterTbdBtn">⚠️ 只看待確認</button>
+        <button class="chip-btn" id="filterKpopBtn">💜 只看追星</button>
+        <button class="chip-btn" onclick="window.print()">🖨️ 列印手帳</button>
       </div>
     </div>
 
     <!-- PANEL: OVERVIEW -->
     <section class="panel active" id="panel-overview">
       <div class="section-heading">
-        <span>五天總覽</span>
-        <span class="section-sub">點選任一天直接跳轉詳細時間軸</span>
+        <span>🗺️ 五天行程速覽</span>
+        <span class="section-sub">點任一天卡片切換詳細時間軸</span>
       </div>
+
       <div class="day-summary-grid">
         <div class="day-summary-card" data-jump="day1">
           <div>
-            <div class="ds-date">1/22（週五）DAY 1</div>
+            <div class="ds-date">DAY 1 · 1/22（週五）</div>
             <div class="ds-title">抵達首爾・明洞逛街</div>
             <div class="ds-highlights">飯店樓下 BBQ → MIMILINE → Chaakan → 大創 → 樂天超市</div>
           </div>
@@ -1053,7 +1478,7 @@
         </div>
         <div class="day-summary-card" data-jump="day2">
           <div>
-            <div class="ds-date">1/23（週六）DAY 2</div>
+            <div class="ds-date">DAY 2 · 1/23（週六）</div>
             <div class="ds-title">愛寶樂園</div>
             <div class="ds-highlights">往返巴士已訂、門票待買；熊貓館 / Safari / 雪橇場</div>
           </div>
@@ -1061,7 +1486,7 @@
         </div>
         <div class="day-summary-card" data-jump="day3">
           <div>
-            <div class="ds-date">1/24（週日）DAY 3</div>
+            <div class="ds-date">DAY 3 · 1/24（週日）</div>
             <div class="ds-title">Eobi 冰谷＋南怡島</div>
             <div class="ds-highlights">A 方案一日遊（已訂），明洞新世界免稅店集合</div>
           </div>
@@ -1069,7 +1494,7 @@
         </div>
         <div class="day-summary-card" data-jump="day4">
           <div>
-            <div class="ds-date">1/25（週一）DAY 4</div>
+            <div class="ds-date">DAY 4 · 1/25（週一）</div>
             <div class="ds-title">弘大美食・分組日</div>
             <div class="ds-highlights">royroy 義大利麵・做臉／WITHMUU 分組</div>
           </div>
@@ -1077,7 +1502,7 @@
         </div>
         <div class="day-summary-card" data-jump="day5">
           <div>
-            <div class="ds-date">1/26（週二）DAY 5</div>
+            <div class="ds-date">DAY 5 · 1/26（週二）</div>
             <div class="ds-title">回程高雄</div>
             <div class="ds-highlights">08:10 大廳集合 → 08:20 送機（已訂）→ BR145 回高雄</div>
           </div>
@@ -1098,7 +1523,7 @@
           </div>
           <div class="flight-leg">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>去程 BR146｜2027-01-22（五）</strong>
+              <strong>去程 BR146｜1/22（五）</strong>
               <span class="badge badge-tbd">登機門待確認</span>
             </div>
             <div class="flight-row">
@@ -1106,7 +1531,7 @@
                 <div class="flight-time">06:50</div>
                 <div class="flight-city">高雄 KHH（台灣時間）</div>
               </div>
-              <div class="flight-arrow">──── ✈️ ────</div>
+              <div style="color:var(--ink-muted);font-size:0.85rem;">─── ✈️ ───</div>
               <div style="text-align:right;">
                 <div class="flight-time">10:45</div>
                 <div class="flight-city">仁川 ICN T1（韓國時間）</div>
@@ -1115,7 +1540,7 @@
           </div>
           <div class="flight-leg">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>回程 BR145｜2027-01-26（二）</strong>
+              <strong>回程 BR145｜1/26（二）</strong>
               <span class="badge badge-tbd">登機門待確認</span>
             </div>
             <div class="flight-row">
@@ -1123,22 +1548,20 @@
                 <div class="flight-time">11:45</div>
                 <div class="flight-city">仁川 ICN T1（韓國時間）</div>
               </div>
-              <div class="flight-arrow">──── ✈️ ────</div>
+              <div style="color:var(--ink-muted);font-size:0.85rem;">─── ✈️ ───</div>
               <div style="text-align:right;">
                 <div class="flight-time">13:55</div>
                 <div class="flight-city">高雄 KHH（台灣時間）</div>
               </div>
             </div>
           </div>
-          <div class="callout callout-info" style="margin-top:12px;">
-            仁川機場第 1 航廈 T1；登機門<strong>待確認</strong>，出發前以電子機票為準。
-          </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90">📍 仁川機場 T1 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport+Terminal+1">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90">📍 NAVER Map</a>
           </div>
         </div>
 
-        <!-- Hotel & Family -->
+        <!-- Hotel -->
         <div class="card filterable" data-kpop="true">
           <div class="card-header">
             <div class="card-title">🏨 住宿與同行資訊</div>
@@ -1147,19 +1570,19 @@
           <div class="kv-list">
             <div class="kv-item">
               <span class="kv-label">飯店名稱</span>
-              <span class="kv-val">Hotel The Botanik Sewoon Myeongdong<br /><small style="color:var(--text-muted)">Hotel Botanik 世運 明洞，4 人房（4 晚）</small></span>
+              <span class="kv-val">Hotel The Botanik Sewoon Myeongdong<br /><small style="color:var(--ink-muted)">Hotel Botanik 世運 明洞・4 人房</small></span>
             </div>
             <div class="kv-item">
-              <span class="kv-label">飯店地址</span>
+              <span class="kv-label">地址</span>
               <span class="kv-val">23-1 Eulji-ro 19-gil, Jung-gu, Seoul 04544</span>
             </div>
             <div class="kv-item">
-              <span class="kv-label">飯店電話</span>
-              <span class="kv-val"><a href="tel:+82269261500" style="color:var(--primary);text-decoration:underline;">+82-2-6926-1500</a></span>
+              <span class="kv-label">電話</span>
+              <span class="kv-val"><a href="tel:+82269261500" style="color:var(--cedar);text-decoration:underline;">+82-2-6926-1500</a></span>
             </div>
             <div class="kv-item">
               <span class="kv-label">同行小孩</span>
-              <span class="kv-val">芃、妮（未滿 15 歲，愛寶樂園適用兒童票）<br /><small style="color:var(--text-muted)">這趟不排滑雪</small></span>
+              <span class="kv-val">芃、妮（未滿 15 歲・愛寶兒童票・不排滑雪）</span>
             </div>
             <div class="kv-item">
               <span class="kv-label">追的團體</span>
@@ -1171,9 +1594,9 @@
             </div>
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%8D%94%20%EB%B3%B4%ED%83%80%EB%8B%89%20%EC%84%B8%EC%9A%B4%20%EB%AA%85%EB%8F%99">📍 飯店 NAVER Map</a>
-            <button class="btn-copy" data-copy="23-1 Eulji-ro 19-gil, Jung-gu, Seoul 04544">📋 複製英文地址</button>
-            <button class="btn-copy" data-copy="호텔 더 보타닉 세운 명동">📋 複製韓文店名</button>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+The+Botanik+Sewoon+Myeongdong+Seoul">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%8D%94%20%EB%B3%B4%ED%83%80%EB%8B%89%20%EC%84%B8%EC%9A%B4%20%EB%AA%85%EB%8F%99">📍 NAVER Map</a>
+            <button class="btn-copy" data-copy="23-1 Eulji-ro 19-gil, Jung-gu, Seoul 04544">📋 複製地址</button>
           </div>
         </div>
       </div>
@@ -1187,57 +1610,45 @@
         <div class="booking-grid">
           <div class="booking-card">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span class="badge badge-info">1/22 接機</span>
                 <span class="badge badge-ok">已訂</span>
               </div>
               <div class="booking-code">CEF965186</div>
-              <div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;">
-                仁川機場 → 飯店｜廂型車（Hyundai Staria／Kia Carnival／Hyundai Starex 或同級），最多 5 人、5 件行李。
-              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;">仁川機場 → 飯店｜廂型車（Staria / Carnival / Starex 同級），最多 5 人、5 件行李。</div>
             </div>
             <button class="btn-copy" data-copy="CEF965186">📋 複製訂單編號</button>
           </div>
-
           <div class="booking-card">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span class="badge badge-info">1/23 愛寶巴士</span>
                 <span class="badge badge-ok">已訂</span>
               </div>
               <div class="booking-code">BKR418052</div>
-              <div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;">
-                4 人往返穿梭巴士（NT$1,624）。09:40 鍾路 3 街 12 號出口發車。1/22 09:40（韓國時間）前可免費取消。<br />
-                <strong>※ 愛寶門票尚未購買</strong>（1/4 上午比價）。
-              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;">4 人往返穿梭巴士（<strong>NT$1,624</strong>）。1/22 09:40（韓國時間）前免費取消。門票待 1/4 比價。</div>
             </div>
             <button class="btn-copy" data-copy="BKR418052">📋 複製訂單編號</button>
           </div>
-
           <div class="booking-card">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span class="badge badge-info">1/24 一日遊</span>
                 <span class="badge badge-ok">已訂</span>
               </div>
               <div class="booking-code">QNZ093834</div>
-              <div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;">
-                A 方案「Eobi 冰谷 & 南怡島」2 成人＋2 兒童。10:20 明洞新世界免稅店出發（10:10 前集合，遲到不退款，午餐不含）。
-              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;">A 方案「Eobi 冰谷 & 南怡島」2 大 2 小。10:20 新世界免稅店出發，遲到不退款，午餐不含。</div>
             </div>
             <button class="btn-copy" data-copy="QNZ093834">📋 複製訂單編號</button>
           </div>
-
           <div class="booking-card">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
                 <span class="badge badge-info">1/26 送機</span>
                 <span class="badge badge-ok">已訂</span>
               </div>
               <div class="booking-code">AJB725344</div>
-              <div style="font-size:0.83rem;color:var(--text-muted);margin-top:4px;">
-                供應商 HAICAR｜08:20 飯店 → 仁川機場，廂型車（最多 5 人、5 件行李）。<strong>08:10 大廳集合，遲到不退款</strong>。
-              </div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;">HAICAR 廂型車｜08:10 大廳集合、08:20 發車，最多 5 人、5 件行李，遲到不退款。</div>
             </div>
             <button class="btn-copy" data-copy="AJB725344">📋 複製訂單編號</button>
           </div>
@@ -1248,57 +1659,62 @@
     <!-- PANEL: DAY 1 -->
     <section class="panel day-panel" id="panel-day1">
       <div class="day-banner">
-        <div class="day-banner-top">
-          <h2>Day 1｜1/22（週五）抵達首爾・明洞</h2>
-          <span class="badge badge-info">明洞逛街・樂天超市</span>
-        </div>
-        <div class="day-note">
-          🧭 抵達飯店放行李 → 飯店樓下 BBQ 吃炸雞 → 15:00 步行至明洞逛 MIMILINE、Chaakan、大創 → 樂天超市首爾站店美食街吃晚餐＋採買。
+        <div class="day-banner-grid">
+          <div class="day-banner-body">
+            <div class="day-banner-top">
+              <span class="badge badge-accent">DAY 1 · 1/22（週五）</span>
+              <span class="badge badge-ok">接機已訂 CEF965186</span>
+            </div>
+            <h2>抵達首爾・明洞逛街・樂天超市</h2>
+            <div class="day-note">
+              抵達飯店放行李 → 樓下 BBQ 吃炸雞 → 15:00 散步至明洞逛 MIMILINE、Chaakan、大創 → 樂天超市首爾站店美食街晚餐＋採買。
+            </div>
+          </div>
+          <div class="day-banner-img">
+            <img src="images/day1-myeongdong.jpg" alt="明洞冬日街景與炸雞店水彩插畫" loading="lazy" />
+          </div>
         </div>
       </div>
 
       <div class="timeline">
         <article class="tl-item filterable" data-tbd="true">
           <div class="tl-head">
-            <span class="tl-time">06:50</span>
-            <span class="tl-title">高雄出發 → 10:45 抵達仁川機場 T1</span>
-            <span class="badge badge-info">長榮 BR146</span>
+            <span class="tl-time">06:50 – 10:45</span>
+            <span class="tl-title">高雄出發 → 抵達仁川機場第 1 航廈 T1</span>
             <span class="badge badge-tbd">登機門待確認</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">長榮航空 BR146（韓國時間 10:45 抵達）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">機票已訂（詳見底部預算表）</span></div>
+          </div>
           <div class="tl-desc">
-            06:50 高雄出發，長榮 BR146，預計 10:45 抵達仁川機場第 1 航廈 T1（韓國時間）。
+            <strong>備註：</strong>仁川機場第 1 航廈 T1，出發前以電子機票確認登機門；抵韓後辦理入境並領取行李。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport+Terminal+1">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90">📍 NAVER Map</a>
-          </div>
-        </article>
-
-        <article class="tl-item filterable">
-          <div class="tl-head">
-            <span class="tl-time">抵達後</span>
-            <span class="tl-title">機場接機：仁川機場 → 飯店</span>
-            <span class="badge badge-ok">已訂 CEF965186</span>
-          </div>
-          <div class="tl-desc">
-            廂型車（Hyundai Staria／Kia Carnival／Hyundai Starex 或同級），最多 5 人、5 件行李。訂單編號 <code>CEF965186</code>。
-          </div>
-          <div class="btn-row">
-            <button class="btn-copy" data-copy="CEF965186">📋 複製 CEF965186</button>
           </div>
         </article>
 
         <article class="tl-item filterable" data-tbd="true">
           <div class="tl-head">
-            <span class="tl-time">約 13:00 – 13:30</span>
-            <span class="tl-title">先到飯店放行李</span>
-            <span class="badge badge-tbd">待確認</span>
+            <span class="tl-time">抵達後 → 約 13:00–13:30</span>
+            <span class="tl-title">專車接機 → 飯店放行李</span>
+            <span class="badge badge-ok">接機已訂 CEF965186</span>
+            <span class="badge badge-tbd">抵達時間待確認</span>
           </div>
-          <div class="tl-kr">Hotel The Botanik Sewoon Myeongdong（호텔 더 보타닉 세운 명동）</div>
+          <div class="tl-kr">Hotel The Botanik Sewoon Myeongdong（호텔 더 보타닉 세운 명동）｜23-1 Eulji-ro 19-gil, Jung-gu</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">預約廂型車接機（Staria / Carnival / Starex 同級，5 人 5 件行李）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">接機與 4 晚住宿皆已訂</span></div>
+          </div>
           <div class="tl-desc">
-            視入境與車程而定；若尚未能入住，先寄放行李。
+            <strong>備註：</strong>視入境與車程抵達飯店；若尚未到入住時間，先於櫃台寄放行李。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+The+Botanik+Sewoon+Myeongdong+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%8D%94%20%EB%B3%B4%ED%83%80%EB%8B%89%20%EC%84%B8%EC%9A%B4%20%EB%AA%85%EB%8F%99">📍 NAVER Map</a>
+            <button class="btn-copy" data-copy="CEF965186">📋 複製 CEF965186</button>
           </div>
         </article>
 
@@ -1309,8 +1725,15 @@
             <span class="badge badge-accent">午餐</span>
             <span class="badge badge-tbd">店名與營業時間待確認</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">飯店下樓步行即達</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩50,000（約 NT$1,140）</span></div>
+          </div>
           <div class="tl-desc">
-            放好行李直接在飯店樓下享用炸雞午餐，吃飽後約 15:00 出發步行前往明洞。
+            <strong>備註：</strong>放好行李先輕鬆吃午餐補充體力，預計 15:00 從飯店步行出發去明洞。
+          </div>
+          <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BBQ+Chicken+near+Hotel+The+Botanik+Sewoon+Myeongdong+Seoul">🗺️ Google 地圖導航</a>
           </div>
         </article>
 
@@ -1320,11 +1743,16 @@
             <span class="tl-title">MIMILINE 明洞店</span>
             <span class="badge badge-info">營業 10:00–23:00</span>
           </div>
-          <div class="tl-kr">미미라인 명동점｜서울특별시 중구 명동8길 21（1~3 層）｜15:00 從飯店步行約 15 分鐘到明洞</div>
+          <div class="tl-kr">미미라인 명동점｜서울특별시 중구 명동8길 21（1~3 層）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">15:00 從飯店步行約 15 分鐘到明洞</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">購物預估 ₩60,000（依採買）</span></div>
+          </div>
           <div class="tl-desc">
-            明洞超人氣飾品與雜貨賣場（1~3 層）。
+            <strong>備註：</strong>明洞人氣飾品、髮飾與生活雜貨賣場，共 1~3 層樓好逛好買。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MIMILINE+Myeongdong+21+Myeongdong+8-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%AF%B8%EB%AF%B8%EB%9D%BC%EC%9D%B8%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%998%EA%B8%B8%2021">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울특별시 중구 명동8길 21">📋 複製韓文地址</button>
           </div>
@@ -1336,11 +1764,16 @@
             <span class="tl-title">Chaakan 善良的鞋店明洞旗艦店</span>
             <span class="badge badge-info">營業 10:00–23:00</span>
           </div>
-          <div class="tl-kr">착한구두 명동 플래그십 스토어｜서울 중구 명동8나길 25（1~3 층）</div>
+          <div class="tl-kr">착한구두 명동 플래그십 스토어｜서울 중구 명동8나길 25（1~3 層）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">從 MIMILINE 步行約 3–5 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩40,000–₩80,000／雙</span></div>
+          </div>
           <div class="tl-desc">
-            逛完 MIMILINE 步行即達。<strong>備註</strong>：這天明洞店有逛到，1/25 弘大店就不去；這天來不及，1/25 再去。
+            <strong>備註：</strong>第一天明洞店若有逛到，1/25 弘大店就不去；第一天來不及，1/25 再去。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaakan+Shoes+Myeongdong+25+Myeongdong+8na-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%EB%AA%85%EB%8F%99%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%EC%8A%A4%ED%86%A0%EC%96%B4">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울 중구 명동8나길 25">📋 複製韓文地址</button>
           </div>
@@ -1351,13 +1784,18 @@
             <span class="tl-time">約 16:40 – 17:30</span>
             <span class="tl-title">大創明洞總店（明洞本店）</span>
             <span class="badge badge-info">營業 10:00–22:00</span>
-            <span class="badge badge-tbd">是否改明洞站店待確認</span>
+            <span class="badge badge-tbd">是否改 12 層店待確認</span>
           </div>
           <div class="tl-kr">다이소 명동본점｜서울 중구 명동길 43（B1~1 層）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">從 Chaakan 步行約 5 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩30,000（小資好買）</span></div>
+          </div>
           <div class="tl-desc">
-            明洞另有 12 層大店「大創明洞站店（퇴계로 134-1，B1~12 層）」，是否改去那間<strong>待確認</strong>。
+            <strong>備註：</strong>另有一間 12 層大店「大創明洞站店（퇴계로 134-1，B1~12 層）」，是否改去那間待確認。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Daiso+Myeongdong+Main+Store+43+Myeongdong-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EB%AA%85%EB%8F%99%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2043">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울 중구 명동길 43">📋 複製韓文地址</button>
           </div>
@@ -1366,18 +1804,20 @@
         <article class="tl-item is-food filterable">
           <div class="tl-head">
             <span class="tl-time">約 17:45 – 20:00</span>
-            <span class="tl-title">樂天超市首爾站店：美食街吃晚餐＋採買</span>
+            <span class="tl-title">樂天超市首爾站店（美食街晚餐＋採買）</span>
             <span class="badge badge-accent">晚餐・採買</span>
             <span class="badge badge-info">營業 10:00–24:00</span>
           </div>
           <div class="tl-kr">롯데마트 제타플렉스 서울역점</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">明洞站搭地鐵 4 號線 2 站到首爾站（含步行 20–30 分）或計程車 10–15 分</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">晚餐約 ₩45,000＋超市採買約 ₩100,000</span></div>
+          </div>
           <div class="tl-desc">
-            <ul>
-              <li><strong>交通</strong>：明洞站搭地鐵 4 號線 2 站到首爾站，含步行約 20–30 分鐘；或搭計程車約 10–15 分鐘。</li>
-              <li>先在美食街吃晚餐再採買；較重的伴手禮可留到 1/25 再買。</li>
-            </ul>
+            <strong>備註：</strong>先在美食街吃晚餐再採買零食飲料；較重的伴手禮可留到 1/25 再買。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Zettaplex+Seoul+Station">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A0%9C%ED%83%80%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90">📍 NAVER Map</a>
           </div>
         </article>
@@ -1386,21 +1826,24 @@
           <div class="tl-head">
             <span class="tl-time">約 20:30</span>
             <span class="tl-title">回飯店休息</span>
-            <span class="badge badge-info">地鐵或計程車</span>
+          </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">地鐵 4 號線到忠武路站轉 3 號線到乙支路 3 街站，或搭計程車</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">地鐵 4 人約 ₩4,200 / 計程車約 ₩8,000</span></div>
           </div>
           <div class="tl-desc">
-            從首爾站搭地鐵 4 號線到忠武路站轉 3 號線到乙支路 3 街站，或直接搭計程車回飯店。
+            <strong>備註：</strong>整理採買戰利品，早點休息準備隔天愛寶樂園！
           </div>
         </article>
       </div>
 
       <div class="day-notes-card filterable" data-tbd="true">
-        <h3>📝 1/22 行程備註</h3>
+        <h3>📝 Day 1 手帳備註</h3>
         <ul>
           <li><strong>Chaakan</strong>：第一天有逛到，1/25 弘大店就不去；第一天來不及，1/25 再去。</li>
-          <li><strong>彈性砍行程原則</strong>：若抵達飯店較晚或芃、妮累了，<strong>優先砍樂天超市（改 1/25 晚上）</strong>，保留 <strong>BBQ → MIMILINE → 大創</strong>。</li>
+          <li><strong>彈性砍行程原則</strong>：若抵達飯店較晚或芃、妮累了，優先砍樂天超市（改 1/25 晚上），保留 <strong>BBQ → MIMILINE → 大創</strong>。</li>
           <li><strong>大創選擇</strong>：大創明洞站店（퇴계로 134-1，B1~12 層）是 12 層大店，是否改去那間 <span class="badge badge-tbd">待確認</span>。</li>
-          <li><strong>廣藏市場買棉被</strong>：買棉被已取消，是否另排 <span class="badge badge-tbd">待確認</span>。</li>
+          <li><strong>買棉被</strong>：原廣藏市場買棉被已取消，是否另排 <span class="badge badge-tbd">待確認</span>。</li>
         </ul>
       </div>
     </section>
@@ -1408,85 +1851,102 @@
     <!-- PANEL: DAY 2 -->
     <section class="panel day-panel" id="panel-day2">
       <div class="day-banner">
-        <div class="day-banner-top">
-          <h2>Day 2｜1/23（週六）愛寶樂園</h2>
-          <span class="badge badge-ok">往返巴士已訂 BKR418052</span>
-        </div>
-        <div class="day-note">
-          🎟️ 巴士 4 人 NT$1,624（1/22 09:40 韓國時間前可免費取消）。<strong>門票尚未購買</strong>：2027-01-04 上午按 2 成人＋2 兒童總價比價純門票，提醒決定、不直接下單。
+        <div class="day-banner-grid">
+          <div class="day-banner-body">
+            <div class="day-banner-top">
+              <span class="badge badge-accent">DAY 2 · 1/23（週六）</span>
+              <span class="badge badge-ok">巴士已訂 BKR418052</span>
+            </div>
+            <h2>愛寶樂園 Everland 一日遊</h2>
+            <div class="day-note">
+              優先熊貓館、Safari World、雪橇場！門票尚未購買（2027-01-04 上午比價 2 成人＋2 兒童純門票，不直接下單）。
+            </div>
+          </div>
+          <div class="day-banner-img">
+            <img src="images/day2-everland.jpg" alt="愛寶樂園冬日熊貓與雪橇場水彩插畫" loading="lazy" />
+          </div>
         </div>
       </div>
 
       <div class="timeline">
         <article class="tl-item filterable">
           <div class="tl-head">
-            <span class="tl-time">09:15 → 09:40 發車</span>
-            <span class="tl-title">愛寶樂園往返穿梭巴士出發</span>
-            <span class="badge badge-accent">09:30 前抵集合點</span>
+            <span class="tl-time">09:15 出門 → 09:40 發車</span>
+            <span class="tl-title">愛寶樂園往返穿梭巴士集合出發</span>
             <span class="badge badge-ok">已訂 BKR418052</span>
           </div>
-          <div class="tl-kr">集合點：鍾路 3 街站 12 號出口（종로3가역 12번출구）</div>
-          <div class="tl-desc">
-            建議 09:15 從飯店出門，09:30 前抵達集合點；09:40 準時發車（4 人，NT$1,624）。
+          <div class="tl-kr">集合點：鍾路 3 街站 12 號出口（종로3가역 12번출구）｜09:30 前抵達</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">計程車前往（備案：09:10 出門搭 3 號線大化方向 1 站，約 6 分鐘）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">已訂 NT$1,624（4 人往返）</span></div>
           </div>
-          <div class="callout callout-info">
-            🚇 <strong>交通備案</strong>：若叫不到計程車，從乙支路 3 街站搭地鐵 3 號線往大化（Daehwa）方向 1 站到鐘路 3 街站，含進出站約 6 分鐘，再往 12 號出口集合；搭地鐵建議 <strong>09:10 出門</strong>。
+          <div class="tl-desc">
+            <strong>備註：</strong>1/22 09:40（韓國時間）前可免費取消。若叫不到計程車，改從乙支路 3 街站搭地鐵 3 號線往大化（Daehwa）方向 1 站到鐘路 3 街站，往 12 號出口集合。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD%2012%EB%B2%88%EC%B6%9C%EA%B5%AC">📍 集合點 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jongno+3-ga+Station+Exit+12+Seoul">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD%2012%EB%B2%88%EC%B6%9C%EA%B5%AC">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="BKR418052">📋 複製 BKR418052</button>
           </div>
         </article>
 
         <article class="tl-item filterable" data-tbd="true">
           <div class="tl-head">
-            <span class="tl-time">約 11:00 – 11:20</span>
-            <span class="tl-title">抵達愛寶樂園 Everland</span>
-            <span class="badge badge-tbd">待確認</span>
-            <span class="badge badge-ice">記得帶冰爪</span>
+            <span class="tl-time">約 11:00 – 11:20 入園</span>
+            <span class="tl-title">愛寶樂園 Everland</span>
+            <span class="badge badge-tbd">抵達時間待確認</span>
+            <span class="badge badge-info">🧊 帶套式冰爪</span>
           </div>
-          <div class="tl-kr">에버랜드｜估計：09:50 停東大門歷史文化公園站，車程約 1–1.5 小時，抓 11:30 前入園</div>
+          <div class="tl-kr">에버랜드｜09:50 停東大門歷史文化公園站，車程約 1–1.5 小時，抓 11:30 前入園</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">預約往返穿梭巴士直達園區</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">門票待比價（預估 NT$3,600）＋園區午餐約 ₩60,000</span></div>
+          </div>
           <div class="tl-desc">
-            <ul>
-              <li><strong>入園後優先順序</strong>：🐼 熊貓館、🦁 Safari World、🛷 雪橇場。</li>
-              <li>用 <strong>Everland App Smart Queue</strong> 優先預約熊貓世界或 Safari World。</li>
-            </ul>
+            <strong>備註：</strong>入園後立刻用 <strong>Everland App Smart Queue</strong> 優先預約熊貓世界或 Safari World；必玩優先順序：🐼 熊貓館、🦁 Safari World、🛷 雪橇場。
           </div>
           <div class="callout callout-ice">
             🧊 <strong>止滑提醒</strong>：園區路面可能結冰，建議一人一雙套式冰爪（芃、妮兒童尺寸）帶在包包裡，看到結冰再套上；進室內前脫下。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C">📍 愛寶樂園 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Everland+Theme+Park+Yongin+Korea">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C">📍 NAVER Map</a>
           </div>
         </article>
 
         <article class="tl-item filterable" data-tbd="true">
           <div class="tl-head">
-            <span class="tl-time">回程</span>
-            <span class="tl-title">搭乘回程穿梭巴士返回市區</span>
+            <span class="tl-time">預計約 18:30 回程</span>
+            <span class="tl-title">搭回程穿梭巴士返回明洞／鐘路</span>
             <span class="badge badge-tbd">時間與下車點待確認</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">愛寶樂園穿梭巴士（實際以憑證為準）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">含於往返巴士費用內</span></div>
+          </div>
           <div class="tl-desc">
-            公開時刻表多為 18:30 從愛寶樂園出發、回鐘路／明洞一帶，實際以憑證為準。計畫在明洞下車；若下車點只有鐘路 3 街，再搭地鐵或步行到明洞。
+            <strong>備註：</strong>公開時刻表多為 18:30 出發、回鐘路／明洞一帶。計畫在明洞下車；若下車點只有鐘路 3 街，再搭地鐵或步行到明洞。
           </div>
         </article>
 
         <article class="tl-item is-food filterable" data-tbd="true">
           <div class="tl-head">
             <span class="tl-time">約 19:45 – 20:00</span>
-            <span class="tl-title">晚餐：柳家起士雞排明洞店</span>
+            <span class="tl-title">晚餐：柳家起士雞排明洞店（首選）</span>
             <span class="badge badge-accent">首選晚餐</span>
             <span class="badge badge-tbd">最後點餐時間待確認</span>
           </div>
           <div class="tl-kr">유가네닭갈비 명동점</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">明洞下車步行即達</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩55,000（約 NT$1,250）</span></div>
+          </div>
           <div class="tl-desc">
-            <ul>
-              <li><strong>首選</strong>：柳家起士雞排明洞店，可點半半口味兼顧小孩不辣（最後點餐時間<strong>待確認</strong>）。</li>
-              <li><strong>備選</strong>：Puradak 炸雞明洞店（21 Myeongdong 7-gil，營業至約 23:20）。</li>
-            </ul>
+            <strong>備註：</strong>可點半半口味兼顧小孩不辣（最後點餐時間待確認）。備選：Puradak 炸雞明洞店（21 Myeongdong 7-gil，營業至約 23:20）。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9C%A0%EA%B0%80%EB%84%A4%EB%8B%AD%EA%B0%88%EB%B9%84%20%EB%AA%85%EB%8F%99%EC%A0%90">📍 柳家明洞店 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yoogane+Chicken+Galbi+Myeongdong+Seoul">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9C%A0%EA%B0%80%EB%84%A4%EB%8B%AD%EA%B0%88%EB%B9%84%20%EB%AA%85%EB%8F%99%EC%A0%90">📍 NAVER Map</a>
           </div>
         </article>
       </div>
@@ -1495,12 +1955,20 @@
     <!-- PANEL: DAY 3 -->
     <section class="panel day-panel" id="panel-day3">
       <div class="day-banner">
-        <div class="day-banner-top">
-          <h2>Day 3｜1/24（週日）Eobi 冰谷＋南怡島</h2>
-          <span class="badge badge-ok">A 方案已訂 QNZ093834</span>
-        </div>
-        <div class="day-note">
-          ⚠️ 2 成人＋2 兒童，<strong>遲到不退款</strong>。午餐不含，早餐請吃飽並帶點心。🧊 <strong>冰谷與南怡島路面易結冰，套式冰爪帶著備用！</strong>
+        <div class="day-banner-grid">
+          <div class="day-banner-body">
+            <div class="day-banner-top">
+              <span class="badge badge-accent">DAY 3 · 1/24（週日）</span>
+              <span class="badge badge-ok">A 方案已訂 QNZ093834</span>
+            </div>
+            <h2>Eobi 冰谷＋南怡島一日遊</h2>
+            <div class="day-note">
+              遲到不退款！午餐不含、早餐請吃飽並帶點心；冰谷與南怡島路面易結冰，套式冰爪帶著備用。
+            </div>
+          </div>
+          <div class="day-banner-img">
+            <img src="images/day3-nami.jpg" alt="南怡島水杉雪道與冰谷水彩插畫" loading="lazy" />
+          </div>
         </div>
       </div>
 
@@ -1508,17 +1976,21 @@
         <article class="tl-item filterable">
           <div class="tl-head">
             <span class="tl-time">09:35–09:40 → 10:20 出發</span>
-            <span class="tl-title">一日遊出發：明洞新世界免稅店集合</span>
-            <span class="badge badge-accent">10:10 前抵集合點</span>
+            <span class="tl-title">一日遊集合出發：明洞新世界免稅店</span>
             <span class="badge badge-ok">已訂 QNZ093834</span>
+            <span class="badge badge-accent">遲到不退款</span>
           </div>
-          <div class="tl-kr">신세계면세점 명동점｜77 Toegye-ro, Jung-gu, Seoul｜遲到不退款</div>
+          <div class="tl-kr">신세계면세점 명동점｜77 Toegye-ro, Jung-gu, Seoul｜10:10 前抵達</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">從飯店搭計程車或步行前往集合點，再搭一日遊專車</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">一日遊已訂（2 成人＋2 兒童）</span></div>
+          </div>
           <div class="tl-desc">
-            建議 09:35–09:40 從飯店出門，10:10 前抵達明洞新世界免稅店集合，10:20 準時出發。
+            <strong>備註：</strong>A 方案「Eobi 冰谷 & 南怡島」，建議 09:35–09:40 從飯店出門，10:10 前報到。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%A9%B4%EC%84%B8%EC%A0%90%20%EB%AA%85%EB%8F%99%EC%A0%90">📍 集合點 NAVER Map</a>
-            <button class="btn-copy" data-copy="77 Toegye-ro, Jung-gu, Seoul">📋 複製地址</button>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shinsegae+Duty+Free+Myeongdong+77+Toegye-ro+Seoul">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%A9%B4%EC%84%B8%EC%A0%90%20%EB%AA%85%EB%8F%99%EC%A0%90">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="QNZ093834">📋 複製 QNZ093834</button>
           </div>
         </article>
@@ -1526,77 +1998,87 @@
         <article class="tl-item filterable">
           <div class="tl-head">
             <span class="tl-time">約 12:00</span>
-            <span class="tl-title">抵達 Eobi 冰谷</span>
-            <span class="badge badge-ice">止滑冰爪備用</span>
+            <span class="tl-title">Eobi 冰谷</span>
+            <span class="badge badge-info">🧊 冰爪備用</span>
           </div>
-          <div class="tl-kr">어비계곡｜公開行程，實際以導遊當日安排為準</div>
+          <div class="tl-kr">어비계곡（魚飛溪谷）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">一日遊團車直達（公開行程，以導遊為準）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">含於一日遊行程內</span></div>
+          </div>
           <div class="tl-desc">
-            冰谷冬季路面容易結冰，套式冰爪隨身帶著備用。
+            <strong>備註：</strong>冬季壯觀天然冰壁拍照點；路面易結冰，套式冰爪帶著備用並做好保暖。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%96%B4%EB%B9%84%EA%B3%84%EA%B3%A1">📍 Eobi 冰谷 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Eobi+Ice+Valley+Gapyeong+Korea">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%96%B4%EB%B9%84%EA%B3%84%EA%B3%A1">📍 NAVER Map</a>
           </div>
         </article>
 
         <article class="tl-item is-food filterable">
           <div class="tl-head">
-            <span class="tl-time">約 14:30</span>
-            <span class="tl-title">抵達南怡島（停留約 3 小時＋午餐自理）</span>
+            <span class="tl-time">約 14:30（停留 3 小時）</span>
+            <span class="tl-title">南怡島＋島上午餐自理</span>
             <span class="badge badge-accent">午餐不含</span>
           </div>
           <div class="tl-kr">남이섬｜公開行程，實際以導遊當日安排為準</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">團車接駁＋渡輪登島（含於行程）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">島上午餐＋點心預估 ₩60,000</span></div>
+          </div>
           <div class="tl-desc">
-            午餐不含，在南怡島自由時間內自理，用餐時間偏晚；當天早餐吃飽並帶點心。
+            <strong>備註：</strong>午餐在南怡島自由時間內自理，用餐時間偏晚，當天早餐務必吃飽並隨身帶點心。
           </div>
           <div class="callout callout-ice">
             🧊 <strong>止滑提醒</strong>：冰谷與南怡島路面易結冰，套式冰爪帶著備用（進室內前脫下）。
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC">📍 南怡島 NAVER Map</a>
-          </div>
-        </article>
-
-        <article class="tl-item filterable">
-          <div class="tl-head">
-            <span class="tl-time">19:00</span>
-            <span class="tl-title">回到明洞新世界免稅店</span>
-          </div>
-          <div class="tl-desc">
-            結束一日遊回到明洞，步行約 5–10 分鐘前往吃晚餐。
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nami+Island+Chuncheon+Korea">🗺️ Google 地圖導航</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC">📍 NAVER Map</a>
           </div>
         </article>
 
         <article class="tl-item is-kpop is-backup filterable" data-tbd="true" data-kpop="true">
           <div class="tl-head">
-            <span class="tl-time">備用插槽</span>
+            <span class="tl-time">19:00 後備用</span>
             <span class="tl-title">theSameE 明洞店【BABYMONSTER】</span>
             <span class="badge badge-backup">不排入正式行程</span>
             <span class="badge badge-kpop">BABYMONSTER</span>
             <span class="badge badge-tbd">營業至 20:00/20:30 待確認</span>
           </div>
           <div class="tl-kr">더세임 명동점｜서울특별시 중구 명동길 60 4층（T. Avenue 4 樓）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">19:00 回到新世界免稅店後步行約 10 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">視追星周邊採買（備用）</span></div>
+          </div>
           <div class="tl-desc">
-            營業至 20:00 或 20:30（先以 20:00 為準）。不排入正式行程；若 WITHMUU 買不到 BABYMONSTER 官方周邊，可 19:00 回明洞後先去約 30–40 分鐘，再吃晚餐。
+            <strong>備註：</strong>先以營業至 20:00 為準。若 WITHMUU 買不到 BABYMONSTER 官方周邊，可 19:00 回明洞後先去約 30–40 分鐘，再吃晚餐。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=60+Myeongdong-gil+Jung-gu+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%8D%94%EC%84%B8%EC%9E%84%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2060">📍 NAVER Map</a>
-            <button class="btn-copy" data-copy="서울특별시 중구 명동길 60 4층">📋 複製韓文地址</button>
+            <button class="btn-copy" data-copy="서울특별시 중구 명동길 60 4층">📋 複製地址</button>
           </div>
         </article>
 
         <article class="tl-item is-food filterable" data-tbd="true">
           <div class="tl-head">
-            <span class="tl-time">晚餐</span>
+            <span class="tl-time">19:00 返明洞 → 晚餐</span>
             <span class="tl-title">Puradak 炸雞明洞店</span>
             <span class="badge badge-accent">晚餐</span>
             <span class="badge badge-info">營業至約 23:20</span>
             <span class="badge badge-tbd">待確認</span>
           </div>
-          <div class="tl-kr">푸라닭 명동점｜21 Myeongdong 7-gil（서울 중구 명동7길 21）｜從新世界免稅店步行約 5–10 分鐘</div>
+          <div class="tl-kr">푸라닭 명동점｜21 Myeongdong 7-gil（서울 중구 명동7길 21）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">從新世界免稅店步行約 5–10 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩50,000（約 NT$1,140）</span></div>
+          </div>
           <div class="tl-desc">
-            從新世界免稅店步行約 5–10 分鐘即達，吃飽後返回飯店休息。
+            <strong>備註：</strong>19:00 回到明洞新世界免稅店後散步吃炸雞晚餐，結束後步行或搭車回飯店休息。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Puradak+Chicken+Myeongdong+21+Myeongdong+7-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%ED%91%B8%EB%9D%BC%EB%8B%AD%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%997%EA%B8%B8%2021">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울 중구 명동7길 21">📋 複製韓文地址</button>
           </div>
@@ -1607,42 +2089,41 @@
     <!-- PANEL: DAY 4 -->
     <section class="panel day-panel" id="panel-day4">
       <div class="day-banner">
-        <div class="day-banner-top">
-          <h2>Day 4｜1/25（週一）弘大</h2>
-          <span class="badge badge-kpop">美食・做臉・WITHMUU 分組</span>
-        </div>
-        <div class="day-note">
-          🚇 乙支路 3 街站搭<strong>地鐵 2 號線直達弘大入口站</strong>。下午 14:00–15:30 採 A / B 兩組並行（皮膚科與 WITHMUU 就在隔壁步行約 2 分鐘）。
+        <div class="day-banner-grid">
+          <div class="day-banner-body">
+            <div class="day-banner-top">
+              <span class="badge badge-accent">DAY 4 · 1/25（週一）</span>
+              <span class="badge badge-kpop">延南洞美食・分組追星</span>
+            </div>
+            <h2>弘大：royroy・做臉／WITHMUU 分組・醬蟹</h2>
+            <div class="day-note">
+              地鐵 2 號線直達弘大！下午 14:00–15:30 兩組並行（皮膚科與 WITHMUU 就在隔壁步行約 2 分鐘），晚上吃烏達里家醬蟹。
+            </div>
+          </div>
+          <div class="day-banner-img">
+            <img src="images/day4-hongdae.jpg" alt="弘大延南洞咖啡街與追星選物店水彩插畫" loading="lazy" />
+          </div>
         </div>
       </div>
 
       <div class="timeline">
-        <article class="tl-item filterable">
-          <div class="tl-head">
-            <span class="tl-time">約 10:45</span>
-            <span class="tl-title">從飯店出發前往弘大</span>
-            <span class="badge badge-info">地鐵 2 號線直達</span>
-          </div>
-          <div class="tl-desc">
-            乙支路 3 街站搭地鐵 2 號線直達弘大入口站，預計 11:30 前到弘大。
-          </div>
-        </article>
-
         <article class="tl-item is-food filterable">
           <div class="tl-head">
-            <span class="tl-time">11:30</span>
+            <span class="tl-time">10:45 出發 → 11:30 午餐</span>
             <span class="tl-title">로이로이（royroy）義大利麵</span>
-            <span class="badge badge-accent">延南洞午餐</span>
+            <span class="badge badge-accent">延南洞名店</span>
             <span class="badge badge-info">建議 11:20 前排隊</span>
           </div>
-          <div class="tl-kr">로이로이｜서울 마포구 동교로38길 30 2층（每日 11:30–21:00、最後點餐 20:10，週一照常營業）</div>
+          <div class="tl-kr">로이로이｜서울 마포구 동교로38길 30 2층（每日 11:30–21:00，LO 20:10，週一照常營業）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">乙支路 3 街搭地鐵 2 號線直達弘大入口站（4 人約 ₩4,200）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩65,000（約 NT$1,480）</span></div>
+          </div>
           <div class="tl-desc">
-            <ul>
-              <li>招牌：<strong>鮮蝦玫瑰義大利麵</strong>。</li>
-              <li>門口自助點餐機先付款再用餐，建議 11:20 前到排隊，出發前再以 NAVER Map 確認。</li>
-            </ul>
+            <strong>備註：</strong>招牌鮮蝦玫瑰義大利麵！門口自助點餐機先付款再用餐，出發前再以 NAVER Map 確認營業狀況。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=30+Donggyo-ro+38-gil+Mapo-gu+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%A1%9C%EC%9D%B4%EB%A1%9C%EC%9D%B4%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C38%EA%B8%B8%2030">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울 마포구 동교로38길 30 2층">📋 複製韓文地址</button>
           </div>
@@ -1653,13 +2134,18 @@
             <span class="tl-time">午餐後</span>
             <span class="tl-title">Chaakan 鞋店弘大旗艦店</span>
             <span class="badge badge-info">營業 12:00–22:00</span>
-            <span class="badge badge-backup">視 1/22 狀況彈性決定</span>
+            <span class="badge badge-backup">彈性行程</span>
           </div>
           <div class="tl-kr">착한구두 홍대 플래그쉽 스토어｜서울특별시 마포구 와우산로29바길 25 1층</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">延南洞步行約 10–12 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">若 1/22 已逛則免排</span></div>
+          </div>
           <div class="tl-desc">
-            <strong>備註</strong>：1/22 明洞店有逛到，這間就不去；1/22 來不及才改這天去。
+            <strong>備註：</strong>1/22 明洞店有逛到，這間就不去；1/22 來不及才改這天去。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaakan+Shoes+Hongdae+25+Wausan-ro+29ba-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%ED%99%8D%EB%8C%80%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%89%BD%20%EC%8A%A4%ED%86%A0%EC%96%B4">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울특별시 마포구 와우산로29바길 25 1층">📋 複製韓文地址</button>
           </div>
@@ -1668,40 +2154,38 @@
         <article class="tl-item is-kpop filterable" data-tbd="true" data-kpop="true">
           <div class="tl-head">
             <span class="tl-time">14:00 – 15:30</span>
-            <span class="tl-title">分兩組並行</span>
+            <span class="tl-title">分兩組並行（皮膚管理 vs. K-pop 追星）</span>
             <span class="badge badge-tbd">分組名單待確認</span>
             <span class="badge badge-kpop">追星重點</span>
           </div>
-          <div class="tl-desc">
-            兩組地點就在隔壁、步行約 2 分鐘，方便 15:30 集合。
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">弘益大學站 8 號出口旁，兩組地點相距步行約 2 分鐘</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">做臉與追星周邊依實際項目（可於底部預算表自填）</span></div>
           </div>
           <div class="split-grid">
             <div class="split-box group-a">
-              <div class="split-title">💆 A 組｜做臉</div>
-              <div style="font-weight:600;font-size:0.9rem;">Belle Amie Renovo 弘大麗諾芙皮膚科</div>
-              <div class="tl-kr" style="margin-top:3px;">벨아미 르노보 홍대｜서울 마포구 양화로 176 5층（Wise Park 5 樓，弘益大學站 8 號出口）</div>
-              <div style="font-size:0.84rem;color:var(--text-muted);">預計 1.5 小時（14:00–15:30）。</div>
+              <div class="split-title">💆 A 組｜Belle Amie Renovo 弘大麗諾芙皮膚科</div>
+              <div class="tl-kr" style="margin-bottom:6px;">벨아미 르노보 홍대｜서울 마포구 양화로 176 5층（Wise Park 5 樓，弘大站 8 號出口）</div>
+              <div style="font-size:0.84rem;color:var(--ink-muted);">做臉療程約 1.5 小時（14:00–15:30）。</div>
               <div class="btn-row">
-                <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%B2%A8%EC%95%84%EB%AF%B8%20%EB%A5%B4%EB%85%B8%EB%B3%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20176">📍 NAVER Map</a>
-                <button class="btn-copy" data-copy="서울 마포구 양화로 176 5층">📋 地址</button>
+                <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=176+Yanghwa-ro+Mapo-gu+Seoul">🗺️ Google 地圖</a>
+                <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EB%B2%A8%EC%95%84%EB%AF%B8%20%EB%A5%B4%EB%85%B8%EB%B3%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20176">📍 NAVER</a>
               </div>
             </div>
-
             <div class="split-box group-b">
-              <div class="split-title">💜 B 組｜追星逛街</div>
-              <div style="font-weight:600;font-size:0.9rem;">WITHMUU AK PLAZA 弘大店</div>
-              <div style="margin:4px 0;">
+              <div class="split-title">💜 B 組｜WITHMUU AK PLAZA 弘大店</div>
+              <div style="margin-bottom:5px;">
                 <span class="badge badge-kpop">IVE</span>
                 <span class="badge badge-kpop">BABYMONSTER</span>
                 <span class="badge badge-kpop">aespa</span>
               </div>
-              <div class="tl-kr">위드뮤 AK플라자 홍대점｜서울 마포구 양화로 188 AK PLAZA 2 樓（週一營業 11:00–22:00）</div>
-              <div style="font-size:0.84rem;color:#4c1d95;">
-                就在做臉地點隔壁、步行約 2 分鐘。逛完有時間可順路 <strong>Ducky World 弘大店</strong>（小卡套、卡冊等追星用品，弘益大學站 7 號出口附近）。
+              <div class="tl-kr" style="margin-bottom:6px;">위드뮤 AK플라자 홍대점｜서울 마포구 양화로 188 AK PLAZA 2 樓（週一 11:00–22:00）</div>
+              <div style="font-size:0.84rem;color:#52377d;">
+                逛完有時間可順路 <strong>Ducky World 弘大店</strong>（小卡套、卡冊等追星用品，弘大站 7 號出口附近）。
               </div>
               <div class="btn-row">
-                <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9C%84%EB%93%9C%EB%AE%A4%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80%EC%A0%90">📍 NAVER Map</a>
-                <button class="btn-copy" data-copy="서울 마포구 양화로 188">📋 地址</button>
+                <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AK+PLAZA+Hongdae+188+Yanghwa-ro+Seoul">🗺️ Google 地圖</a>
+                <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9C%84%EB%93%9C%EB%AE%A4%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80%EC%A0%90">📍 NAVER</a>
               </div>
             </div>
           </div>
@@ -1713,23 +2197,32 @@
             <span class="tl-title">兩組集合 → 弘大一帶自由逛</span>
             <span class="badge badge-tbd">集合點待確認</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">步行逛弘大商圈</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">自由採買／下午茶自理</span></div>
+          </div>
           <div class="tl-desc">
-            建議約在 <strong>AK PLAZA 門口</strong>或<strong>皮膚科樓下</strong>集合，接著弘大一帶自由逛。
+            <strong>備註：</strong>建議約在 AK PLAZA 門口或皮膚科樓下集合，一起逛弘大商圈。
           </div>
         </article>
 
         <article class="tl-item is-food filterable">
           <div class="tl-head">
-            <span class="tl-time">17:00</span>
+            <span class="tl-time">17:00 晚餐 → 回飯店整理行李</span>
             <span class="tl-title">烏達里家醬蟹弘大店</span>
             <span class="badge badge-accent">晚餐</span>
             <span class="badge badge-info">營業 10:00–23:00</span>
           </div>
           <div class="tl-kr">오다리집 간장게장 홍대점｜서울특별시 마포구 잔다리로6길 36 2~3층</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">弘大商圈步行約 10 分鐘；晚餐後搭地鐵 2 號線回乙支路 3 街</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">預估 ₩110,000（約 NT$2,500）</span></div>
+          </div>
           <div class="tl-desc">
-            晚餐後回飯店整理行李（若 1/22 優先砍了樂天超市，或需補買較重伴手禮，可安排這晚處理）。
+            <strong>備註：</strong>晚餐後回飯店打包整理行李（若 1/22 砍掉樂天超市或要補買重伴手禮，可安排這晚去）。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Odarijip+Hongdae+36+Jandari-ro+6-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%98%A4%EB%8B%A4%EB%A6%AC%EC%A7%91%20%EA%B0%84%EC%9E%A5%EA%B2%8C%EC%9E%A5%20%ED%99%8D%EB%8C%80%EC%A0%90">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울특별시 마포구 잔다리로6길 36">📋 複製韓文地址</button>
           </div>
@@ -1739,14 +2232,19 @@
           <div class="tl-head">
             <span class="tl-time">備用地點</span>
             <span class="tl-title">theSameE 合井店【BABYMONSTER】</span>
-            <span class="badge badge-backup">備用・不排正式行程</span>
+            <span class="badge badge-backup">不排入正式行程</span>
             <span class="badge badge-kpop">BABYMONSTER</span>
           </div>
-          <div class="tl-kr">theSameE 합정｜서울특별시 마포구 희우정로1길 6-3 地下 1 層（合井站 8 號出口步行約 509 公尺，營業 10:30–20:00）</div>
+          <div class="tl-kr">theSameE 합정｜서울특별시 마포구 희우정로1길 6-3 地下 1 層（營業 10:30–20:00）</div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">合井站 8 號出口步行約 509 公尺</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">備用採買</span></div>
+          </div>
           <div class="tl-desc">
-            WITHMUU 買不到 BABYMONSTER 官方周邊再啟用。聖水洞 KWANGYA 先不加。
+            <strong>備註：</strong>WITHMUU 買不到 BABYMONSTER 官方周邊再啟用。聖水洞 KWANGYA 先不加。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=theSameE+Hapjeong+6-3+Huiujeong-ro+1-gil+Seoul">🗺️ Google 地圖導航</a>
             <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/theSameE%20%ED%95%A9%EC%A0%95">📍 NAVER Map</a>
             <button class="btn-copy" data-copy="서울특별시 마포구 희우정로1길 6-3">📋 複製韓文地址</button>
           </div>
@@ -1757,12 +2255,17 @@
     <!-- PANEL: DAY 5 -->
     <section class="panel day-panel" id="panel-day5">
       <div class="day-banner">
-        <div class="day-banner-top">
-          <h2>Day 5｜1/26（週二）回程</h2>
-          <span class="badge badge-ok">送機已訂 AJB725344</span>
-        </div>
-        <div class="day-note">
-          ⏰ 早上 <strong>08:10 到飯店大廳集合</strong>，08:20 準時出發送機（遲到不退款）。
+        <div class="day-banner-grid no-img">
+          <div class="day-banner-body">
+            <div class="day-banner-top">
+              <span class="badge badge-accent">DAY 5 · 1/26（週二）</span>
+              <span class="badge badge-ok">送機已訂 AJB725344</span>
+            </div>
+            <h2>平安回程高雄 ✈️</h2>
+            <div class="day-note">
+              08:10 到飯店大廳集合，08:20 準時出發送機（遲到不退款）。搭乘長榮 BR145 平安返家！
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1770,14 +2273,19 @@
         <article class="tl-item filterable">
           <div class="tl-head">
             <span class="tl-time">08:10 集合 → 08:20 送機</span>
-            <span class="tl-title">專車送機：飯店 → 仁川機場</span>
-            <span class="badge badge-ok">已訂 HAICAR｜AJB725344</span>
+            <span class="tl-title">專車送機：飯店 → 仁川機場 T1</span>
+            <span class="badge badge-ok">HAICAR｜AJB725344</span>
             <span class="badge badge-accent">遲到不退款</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">預約廂型車（最多 5 人、5 件行李，供應商 HAICAR）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">送機已訂</span></div>
+          </div>
           <div class="tl-desc">
-            08:10 到飯店大廳集合；08:20 廂型車出發（最多 5 人、5 件行李），訂單編號 <code>AJB725344</code>，供應商 HAICAR。遲到不退款。
+            <strong>備註：</strong>務必於 08:10 前完成退房並於飯店大廳集合等候，檢查護照、退稅單與隨身液體限制。
           </div>
           <div class="btn-row">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport+Terminal+1">🗺️ Google 地圖導航</a>
             <button class="btn-copy" data-copy="AJB725344">📋 複製 AJB725344</button>
           </div>
         </article>
@@ -1789,60 +2297,60 @@
             <span class="badge badge-info">長榮 BR145｜第 1 航廈 T1</span>
             <span class="badge badge-tbd">登機門待確認</span>
           </div>
+          <div class="tl-meta">
+            <div class="meta-cell"><span class="meta-label">🚌 交通：</span><span class="meta-value">長榮航空 BR145（韓國時間 11:45 起飛）</span></div>
+            <div class="meta-cell"><span class="meta-label">💰 預估花費：</span><span class="meta-value cost">機票已訂＋機場免稅／餐點自理</span></div>
+          </div>
           <div class="tl-desc">
-            11:45 仁川出發（韓國時間），13:55 平安抵達高雄（台灣時間）。
+            <strong>備註：</strong>13:55 抵達高雄（台灣時間），滿載回憶平安回家！
           </div>
           <div class="btn-row">
-            <a class="btn-naver" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90">📍 仁川機場 T1 NAVER Map</a>
+            <a class="btn-gmap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kaohsiung+International+Airport">🗺️ 高雄機場 Google 地圖</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- PANEL: CHECKLIST & REMINDERS -->
+    <!-- PANEL: CHECKLIST -->
     <section class="panel" id="panel-checklist">
       <div class="grid-2">
-        <!-- Key Dates Todo -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">⏰ 出發前重要時間點待辦</div>
             <span class="badge badge-accent" id="todoCounter">0 / 5 完成</span>
           </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="todoProgress"></div>
-          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="todoProgress"></div></div>
           <div class="check-list" id="todoList">
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-todo-1" />
+              <input type="checkbox" data-check-id="v3-todo-1" />
               <div class="check-text">
                 <div class="check-date">📅 2027-01-04（週一）上午</div>
                 <strong>愛寶樂園門票比價</strong>（2 成人＋2 兒童純門票），提醒決定、不直接下單。
               </div>
             </label>
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-todo-2" />
+              <input type="checkbox" data-check-id="v3-todo-2" />
               <div class="check-text">
                 <div class="check-date">📅 2027-01-09 之後（最穩 1/21 晚一起處理）</div>
-                <strong>NAMANE 交通卡設計 QR Code</strong>：有效期只有 <strong>14 天</strong>，切勿太早產生；拿到卡後務必在 Railplus 官網用卡背交通號碼登錄兒童生日。
+                <strong>NAMANE 卡設計 QR Code</strong>（效期僅 14 天）；領卡後於 Railplus 官網用卡背交通號碼登錄兒童生日。
               </div>
             </label>
             <label class="check-item filterable">
-              <input type="checkbox" data-check-id="v2-todo-3" />
+              <input type="checkbox" data-check-id="v3-todo-3" />
               <div class="check-text">
-                <div class="check-date">📅 出發前打包準備</div>
-                <strong>套式冰爪一人一雙</strong>（芃、妮準備兒童尺寸）＋ <strong>歐規圓腳轉接頭 1~2 個備用</strong>。
+                <div class="check-date">📅 打包必備</div>
+                <strong>套式冰爪一人一雙</strong>（芃、妮兒童尺寸）＋ <strong>歐規圓腳轉接頭 1~2 個備用</strong>。
               </div>
             </label>
             <label class="check-item filterable">
-              <input type="checkbox" data-check-id="v2-todo-4" />
+              <input type="checkbox" data-check-id="v3-todo-4" />
               <div class="check-text">
                 <div class="check-date">📅 2027-01-21（週四）晚上</div>
-                <strong>填韓國電子入境卡 e-Arrival</strong>（可填期間 1/20–1/22）；下載 <strong>Everland App</strong>、註冊準會員、登錄門票 QR Code。
-                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">※ 台灣 K-ETA 免申請已延長到 2027-12-31，出發前以官方公告為準。</div>
+                <strong>填韓國電子入境卡 e-Arrival</strong>（可填期間 1/20–1/22）；下載 Everland App、註冊準會員、登錄門票 QR Code（台灣 K-ETA 免申請延長到 2027-12-31，出發前以官方公告為準）。
               </div>
             </label>
             <label class="check-item filterable">
-              <input type="checkbox" data-check-id="v2-todo-5" />
+              <input type="checkbox" data-check-id="v3-todo-5" />
               <div class="check-text">
                 <div class="check-date">📅 2027-01-22 09:40（韓國時間）前</div>
                 <strong>愛寶樂園穿梭巴士免費取消截止</strong>（訂單 BKR418052）。
@@ -1851,121 +2359,186 @@
           </div>
         </div>
 
-        <!-- TBD Checklist -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">⚠️ 待確認清單（可勾選存檔）</div>
+            <div class="card-title">⚠️ 待確認清單（自動存檔）</div>
             <span class="badge badge-tbd" id="tbdCounter">0 / 5 確認</span>
           </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="tbdProgress"></div>
-          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="tbdProgress"></div></div>
           <div class="check-list" id="tbdList">
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-tbd-1" />
+              <input type="checkbox" data-check-id="v3-tbd-1" />
               <div class="check-text"><strong>登機門</strong>（航廈為仁川第 1 航廈 T1）</div>
             </label>
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-tbd-2" />
+              <input type="checkbox" data-check-id="v3-tbd-2" />
               <div class="check-text"><strong>愛寶樂園回程巴士時間與下車點</strong>（公開時刻表多為 18:30 出發，以憑證為準）</div>
             </label>
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-tbd-3" />
+              <input type="checkbox" data-check-id="v3-tbd-3" />
               <div class="check-text"><strong>交通卡最後選擇</strong>：全家 T-money，或大人 T-money＋芃、妮 NAMANE</div>
             </label>
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-tbd-4" />
+              <input type="checkbox" data-check-id="v3-tbd-4" />
               <div class="check-text"><strong>1/25 分組名單與 15:30 集合點；小孩忌口與能吃辣程度</strong></div>
             </label>
             <label class="check-item filterable" data-tbd="true">
-              <input type="checkbox" data-check-id="v2-tbd-5" />
-              <div class="check-text"><strong>大創是否改明洞站店；買棉被是否另排</strong>（另確認 1/22 樓下 BBQ 店名與營業時間）</div>
+              <input type="checkbox" data-check-id="v3-tbd-5" />
+              <div class="check-text"><strong>大創是否改明洞站店；買棉被是否另排</strong>（另確認 1/22 飯店樓下 BBQ 店名與營業時間）</div>
             </label>
           </div>
         </div>
       </div>
 
-      <!-- Practical Guides: Transit Card, Plug, Anti-slip -->
       <div class="grid-2">
         <div class="card filterable" data-tbd="true">
           <div class="card-header">
-            <div class="card-title">🚇 交通卡提醒</div>
+            <div class="card-title">🚇 交通卡攻略</div>
             <span class="badge badge-tbd">待確認</span>
           </div>
           <div class="tl-desc">
             <ul>
-              <li>建議大人一人一張 <strong>T-money</strong>；芃、妮可做自訂卡面的 <strong>NAMANE 卡</strong>。</li>
-              <li>NAMANE 設計 QR Code 有效期只有 <strong>14 天</strong>，建議 <strong>2027-01-09 之後</strong>再產生，最穩是 1/21 晚上與電子入境卡一起處理。</li>
-              <li><strong>兒童優惠必看</strong>：NAMANE 兒童優惠需拿到卡後在 <strong>Railplus 官網</strong>用卡背交通號碼登錄生日，<strong>沒登錄會扣成人票 1,550 韓元（兒童票 550 韓元）</strong>。</li>
+              <li>大人一人一張 <strong>T-money</strong>；芃、妮可做自訂卡面的 <strong>NAMANE 卡</strong>。</li>
+              <li>NAMANE 設計 QR Code 有效期僅 <strong>14 天</strong>，建議 2027-01-09 之後再產生（最穩 1/21 晚與電子入境卡一起處理）。</li>
+              <li><strong>兒童優惠登錄</strong>：拿到卡後在 Railplus 官網用卡背交通號碼登錄生日，沒登錄會扣成人票 <strong>1,550 韓元</strong>（兒童票 <strong>550 韓元</strong>）。</li>
             </ul>
           </div>
         </div>
 
         <div class="card filterable">
           <div class="card-header">
-            <div class="card-title">🔌 插頭與電壓提醒</div>
+            <div class="card-title">🔌 插頭與電壓・🧊 止滑提醒</div>
             <span class="badge badge-accent">220V ONLY</span>
           </div>
           <div class="tl-desc">
             <ul>
-              <li>房間書桌有 2 個萬用插座（標示 <code>220V ONLY</code>，台灣扁腳可直接插）、USB-C 與 USB-A 各 1；牆面為韓國圓腳插座。</li>
-              <li>仍帶 <strong>1~2 個歐規圓腳轉接頭</strong>備用。</li>
+              <li><strong>插座</strong>：書桌有 2 個萬用插座（<code>220V ONLY</code>，台灣扁腳可直接插）、USB-C 與 USB-A 各 1；牆面為韓國圓腳插座，仍帶 1~2 個歐規圓腳轉接頭備用。</li>
+              <li><strong>電壓</strong>：只支援 110V 的電器（吹風機、電棒等）不要插；手機、平板、筆電充電器多為 100~240V（以標示為準）。</li>
+              <li><strong>止滑</strong>：套式冰爪一人一雙，1/23 愛寶樂園與 1/24 南怡島帶著備用，進室內前脫下。</li>
             </ul>
           </div>
-          <div class="callout callout-accent">
-            ⚡ 只支援 110V 的電器（吹風機、電棒等）<strong>不要插</strong>；手機、平板、筆電充電器多為 100~240V，以標示為準。
-          </div>
-        </div>
-      </div>
-
-      <div class="card filterable" style="border-left: 4px solid var(--ice);">
-        <div class="card-header" style="margin-bottom:8px;">
-          <div class="card-title">🧊 冬季止滑提醒（套式冰爪）</div>
-          <span class="badge badge-ice">1/23 愛寶・1/24 南怡島</span>
-        </div>
-        <div class="tl-desc">
-          套式冰爪<strong>一人一雙</strong>（芃、妮準備兒童尺寸），1/23 愛寶樂園與 1/24 Eobi 冰谷／南怡島帶著放包包備用；看到結冰路面再套上，<strong>進室內前務必脫下</strong>避免滑倒或刮傷地板。
         </div>
       </div>
     </section>
 
-    <!-- PANEL: NAVER MAPS -->
+    <!-- PANEL: MAPS DIRECTORY -->
     <section class="panel" id="panel-maps">
       <div class="card" style="margin-bottom:18px;">
         <div class="card-header" style="margin-bottom:6px;">
-          <div class="card-title">📍 NAVER Map 景點收藏總表（共 20 處）</div>
+          <div class="card-title">📍 雙地圖導航收藏總表（Google Maps + NAVER Map｜共 20 處）</div>
           <span class="badge badge-ok" id="mapCounter">0 / 20 已收藏</span>
         </div>
-        <div style="font-size:0.86rem;color:var(--text-muted);">
-          連結為 NAVER Map 搜尋頁，點開確認是正確地點後按「儲存」加入收藏；勾選進度會自動保存在你的瀏覽器。
+        <div style="font-size:0.85rem;color:var(--ink-muted);">
+          出發前可逐一點開 NAVER Map 按「儲存」加入收藏，或直接點 Google 地圖快速預覽與導航；勾選狀態自動保存。
         </div>
-        <div class="progress-bar-wrap" style="margin-bottom:0;">
-          <div class="progress-bar-fill" id="mapProgress" style="background:var(--naver);"></div>
-        </div>
+        <div class="progress-bar-wrap" style="margin-bottom:0;"><div class="progress-bar-fill" id="mapProgress"></div></div>
       </div>
-
       <div id="mapDirectory"></div>
     </section>
 
-    <div class="empty-msg" id="emptyMsg">找不到符合條件的行程項目，試試清除搜尋關鍵字或切換篩選器。</div>
+    <div class="empty-msg" id="emptyMsg">找不到符合條件的行程項目，試試清除搜尋關鍵字或切換篩選條件。</div>
 
-    <div class="footer-meta">
-      首爾家庭旅行行程網頁｜最後更新：2026-12-25｜勾選進度自動儲存於本機瀏覽器
-    </div>
+    <!-- ============================================================
+         BOTTOM BUDGET & EXPENSE SUMMARY TABLE
+         ============================================================ -->
+    <section class="budget-section" id="budget-section">
+      <div class="section-heading">
+        <span>💰 總花費統計／家庭預算表</span>
+        <span class="section-sub">可直接修改金額、匯率或新增項目，自動存於本機瀏覽器</span>
+      </div>
+
+      <div class="budget-summary-grid">
+        <div class="budget-kpi total">
+          <div class="kpi-lbl">預估總花費（4 人合計）</div>
+          <div class="kpi-num" id="kpiTotalTwd">NT$0</div>
+          <div class="kpi-sub" id="kpiPerPerson">平均每人約 NT$0</div>
+        </div>
+        <div class="budget-kpi">
+          <div class="kpi-lbl">已訂／已付項目</div>
+          <div class="kpi-num" id="kpiPaidTwd" style="color:var(--cedar);">NT$0</div>
+          <div class="kpi-sub" id="kpiPaidCount">0 筆已確認</div>
+        </div>
+        <div class="budget-kpi">
+          <div class="kpi-lbl">現地預估／待付項目</div>
+          <div class="kpi-num" id="kpiEstTwd" style="color:var(--terracotta);">NT$0</div>
+          <div class="kpi-sub" id="kpiEstKrw">約 ₩0 韓元</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="rate-bar">
+          <div>
+            💱 <strong>參考匯率</strong>：1 台幣（TWD）=
+            <input type="number" class="rate-input" id="rateInput" value="44" min="1" step="0.5" aria-label="台幣兌韓元匯率" />
+            韓元（KRW）
+          </div>
+          <button class="btn-copy" id="resetBudgetBtn">↺ 重設預設預算</button>
+        </div>
+
+        <!-- Category Breakdown Bars -->
+        <div class="cat-bars" id="catBars"></div>
+
+        <!-- Editable Table -->
+        <div class="budget-table-wrap">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>分類</th>
+                <th>項目名稱</th>
+                <th>狀態</th>
+                <th>幣別</th>
+                <th>金額（可編輯）</th>
+                <th>折合台幣</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="budgetTbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Add Item Form -->
+        <form class="add-budget-form" id="addBudgetForm">
+          <select id="newCat" aria-label="分類">
+            <option value="餐飲">🍽️ 餐飲</option>
+            <option value="交通">🚌 交通</option>
+            <option value="門票行程">🎟️ 門票行程</option>
+            <option value="購物追星">🛍️ 購物追星</option>
+            <option value="住宿">🏨 住宿</option>
+            <option value="其他">✨ 其他</option>
+          </select>
+          <input type="text" id="newName" placeholder="新增花費項目（例：宵夜、冰爪、小卡）" required style="flex:1 1 200px;" />
+          <select id="newStatus" aria-label="狀態">
+            <option value="預估">預估</option>
+            <option value="已訂">已訂</option>
+            <option value="已付">已付</option>
+          </select>
+          <select id="newCur" aria-label="幣別">
+            <option value="KRW">KRW ₩</option>
+            <option value="TWD">TWD NT$</option>
+          </select>
+          <input type="number" id="newAmt" placeholder="金額" min="0" required style="width:110px;" />
+          <button type="submit" class="btn-primary">＋ 加入預算表</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-meta">
+      首爾家庭旅行手帳｜2027-01-22 – 01-26｜資料最後更新：2026-12-25｜勾選與預算表皆自動儲存於你的瀏覽器
+    </footer>
   </main>
 
   <div class="toast" id="toast">已複製到剪貼簿</div>
 
   <script>
-    // 1. Countdown to 2027-01-22
+    // 1. Countdown
     (function updateCountdown() {
       const start = new Date("2027-01-22T06:50:00+08:00");
       const end = new Date("2027-01-26T13:55:00+08:00");
       const now = new Date();
       const numEl = document.getElementById("countdownNum");
       const labelEl = document.getElementById("countdownLabel");
-
       const diffMs = start - now;
+
       if (diffMs > 0) {
         const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
         numEl.textContent = days + " 天";
@@ -1973,63 +2546,63 @@
       } else if (now <= end) {
         const dayIdx = Math.floor((now - new Date("2027-01-22T00:00:00+09:00")) / (1000 * 60 * 60 * 24)) + 1;
         numEl.textContent = "DAY " + Math.max(1, Math.min(5, dayIdx));
-        labelEl.textContent = "首爾旅行進行中 ✈️";
+        labelEl.textContent = "首爾旅行進行中 ❄️";
       } else {
-        numEl.textContent = "回憶滿滿";
+        numEl.textContent = "美好回憶";
         labelEl.textContent = "2027 首爾家庭之旅";
       }
     })();
 
-    // 2. Render NAVER Map directory
+    // 2. Dual Map Directory (Google Maps + NAVER Map)
     const mapGroups = [
       {
         title: "✈️ 機場與住宿",
         items: [
-          { id: "v2-m1", name: "仁川機場第 1 航廈 T1", sub: "長榮 BR146 / BR145", url: "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" },
-          { id: "v2-m2", name: "Hotel The Botanik Sewoon Myeongdong", sub: "1/22–1/26 住宿飯店", url: "https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%8D%94%20%EB%B3%B4%ED%83%80%EB%8B%89%20%EC%84%B8%EC%9A%B4%20%EB%AA%85%EB%8F%99" }
+          { id: "m1", name: "仁川機場第 1 航廈 T1", sub: "長榮 BR146 / BR145", naver: "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90", gmap: "https://www.google.com/maps/search/?api=1&query=Incheon+International+Airport+Terminal+1" },
+          { id: "m2", name: "Hotel The Botanik Sewoon Myeongdong", sub: "1/22–1/26 住宿飯店（4 人房）", naver: "https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%8D%94%20%EB%B3%B4%ED%83%80%EB%8B%89%20%EC%84%B8%EC%9A%B4%20%EB%AA%85%EB%8F%99", gmap: "https://www.google.com/maps/search/?api=1&query=Hotel+The+Botanik+Sewoon+Myeongdong+Seoul" }
         ]
       },
       {
         title: "Day 1｜1/22（週五）明洞・首爾站",
         items: [
-          { id: "v2-m3", name: "MIMILINE 明洞店", sub: "명동8길 21｜1~3 層", url: "https://map.naver.com/p/search/%EB%AF%B8%EB%AF%B8%EB%9D%BC%EC%9D%B8%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%998%EA%B8%B8%2021" },
-          { id: "v2-m4", name: "Chaakan 善良的鞋店明洞旗艦店", sub: "명동8나길 25｜1~3 層", url: "https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%EB%AA%85%EB%8F%99%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%EC%8A%A4%ED%86%A0%EC%96%B4" },
-          { id: "v2-m5", name: "大創明洞總店（明洞本店）", sub: "명동길 43｜B1~1 層", url: "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EB%AA%85%EB%8F%99%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2043" },
-          { id: "v2-m6", name: "樂天超市首爾站店", sub: "美食街晚餐＋採買｜營業至 24:00", url: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A0%9C%ED%83%80%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90" }
+          { id: "m3", name: "MIMILINE 明洞店", sub: "명동8길 21｜1~3 層", naver: "https://map.naver.com/p/search/%EB%AF%B8%EB%AF%B8%EB%9D%BC%EC%9D%B8%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%998%EA%B8%B8%2021", gmap: "https://www.google.com/maps/search/?api=1&query=MIMILINE+Myeongdong+21+Myeongdong+8-gil+Seoul" },
+          { id: "m4", name: "Chaakan 善良的鞋店明洞旗艦店", sub: "명동8나길 25｜1~3 層", naver: "https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%EB%AA%85%EB%8F%99%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%8B%AD%20%EC%8A%A4%ED%86%A0%EC%96%B4", gmap: "https://www.google.com/maps/search/?api=1&query=Chaakan+Shoes+Myeongdong+25+Myeongdong+8na-gil+Seoul" },
+          { id: "m5", name: "大創明洞總店（明洞本店）", sub: "명동길 43｜B1~1 層", naver: "https://map.naver.com/p/search/%EB%8B%A4%EC%9D%B4%EC%86%8C%20%EB%AA%85%EB%8F%99%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2043", gmap: "https://www.google.com/maps/search/?api=1&query=Daiso+Myeongdong+Main+Store+43+Myeongdong-gil+Seoul" },
+          { id: "m6", name: "樂天超市首爾站店", sub: "美食街晚餐＋採買｜營業至 24:00", naver: "https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A0%9C%ED%83%80%ED%94%8C%EB%A0%89%EC%8A%A4%20%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90", gmap: "https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Zettaplex+Seoul+Station" }
         ]
       },
       {
         title: "Day 2｜1/23（週六）愛寶樂園",
         items: [
-          { id: "v2-m7", name: "鍾路 3 街站 12 號出口", sub: "09:40 愛寶巴士集合點", url: "https://map.naver.com/p/search/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD%2012%EB%B2%88%EC%B6%9C%EA%B5%AC" },
-          { id: "v2-m8", name: "愛寶樂園 Everland", sub: "熊貓館 / Safari / 雪橇場", url: "https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C" },
-          { id: "v2-m9", name: "柳家起士雞排明洞店", sub: "晚餐首選（可點半半）", url: "https://map.naver.com/p/search/%EC%9C%A0%EA%B0%80%EB%84%A4%EB%8B%AD%EA%B0%88%EB%B9%84%20%EB%AA%85%EB%8F%99%EC%A0%90" }
+          { id: "m7", name: "鍾路 3 街站 12 號出口", sub: "09:40 愛寶巴士集合點", naver: "https://map.naver.com/p/search/%EC%A2%85%EB%A1%9C3%EA%B0%80%EC%97%AD%2012%EB%B2%88%EC%B6%9C%EA%B5%AC", gmap: "https://www.google.com/maps/search/?api=1&query=Jongno+3-ga+Station+Exit+12+Seoul" },
+          { id: "m8", name: "愛寶樂園 Everland", sub: "熊貓館 / Safari / 雪橇場", naver: "https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C", gmap: "https://www.google.com/maps/search/?api=1&query=Everland+Theme+Park+Yongin+Korea" },
+          { id: "m9", name: "柳家起士雞排明洞店", sub: "晚餐首選（可點半半）", naver: "https://map.naver.com/p/search/%EC%9C%A0%EA%B0%80%EB%84%A4%EB%8B%AD%EA%B0%88%EB%B9%84%20%EB%AA%85%EB%8F%99%EC%A0%90", gmap: "https://www.google.com/maps/search/?api=1&query=Yoogane+Chicken+Galbi+Myeongdong+Seoul" }
         ]
       },
       {
         title: "Day 3｜1/24（週日）Eobi 冰谷・南怡島・明洞",
         items: [
-          { id: "v2-m10", name: "明洞新世界免稅店", sub: "10:20 一日遊集合點", url: "https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%A9%B4%EC%84%B8%EC%A0%90%20%EB%AA%85%EB%8F%99%EC%A0%90" },
-          { id: "v2-m11", name: "Eobi 冰谷", sub: "約 12:00 抵達", url: "https://map.naver.com/p/search/%EC%96%B4%EB%B9%84%EA%B3%84%EA%B3%A1" },
-          { id: "v2-m12", name: "南怡島", sub: "約 14:30 抵達，停留約 3 小時", url: "https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC" },
-          { id: "v2-m13", name: "Puradak 炸雞明洞店", sub: "명동7길 21｜1/24 晚餐（待確認）", url: "https://map.naver.com/p/search/%ED%91%B8%EB%9D%BC%EB%8B%AD%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%997%EA%B8%B8%2021" }
+          { id: "m10", name: "明洞新世界免稅店", sub: "10:20 一日遊集合點", naver: "https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%A9%B4%EC%84%B8%EC%A0%90%20%EB%AA%85%EB%8F%99%EC%A0%90", gmap: "https://www.google.com/maps/search/?api=1&query=Shinsegae+Duty+Free+Myeongdong+77+Toegye-ro+Seoul" },
+          { id: "m11", name: "Eobi 冰谷", sub: "約 12:00 抵達", naver: "https://map.naver.com/p/search/%EC%96%B4%EB%B9%84%EA%B3%84%EA%B3%A1", gmap: "https://www.google.com/maps/search/?api=1&query=Eobi+Ice+Valley+Gapyeong+Korea" },
+          { id: "m12", name: "南怡島", sub: "約 14:30 抵達，停留 3 小時", naver: "https://map.naver.com/p/search/%EB%82%A8%EC%9D%B4%EC%84%AC", gmap: "https://www.google.com/maps/search/?api=1&query=Nami+Island+Chuncheon+Korea" },
+          { id: "m13", name: "Puradak 炸雞明洞店", sub: "명동7길 21｜1/24 晚餐", naver: "https://map.naver.com/p/search/%ED%91%B8%EB%9D%BC%EB%8B%AD%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%997%EA%B8%B8%2021", gmap: "https://www.google.com/maps/search/?api=1&query=Puradak+Chicken+Myeongdong+21+Myeongdong+7-gil+Seoul" }
         ]
       },
       {
         title: "Day 4｜1/25（週一）弘大・延南洞",
         items: [
-          { id: "v2-m14", name: "로이로이 royroy 義大利麵", sub: "延南洞｜11:30 午餐", url: "https://map.naver.com/p/search/%EB%A1%9C%EC%9D%B4%EB%A1%9C%EC%9D%B4%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C38%EA%B8%B8%2030" },
-          { id: "v2-m15", name: "Chaakan 鞋店弘大旗艦店", sub: "1/22 沒逛到才去｜12:00–22:00", url: "https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%ED%99%8D%EB%8C%80%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%89%BD%20%EC%8A%A4%ED%86%A0%EC%96%B4" },
-          { id: "v2-m16", name: "Belle Amie Renovo 弘大麗諾芙皮膚科", sub: "14:00 A 組｜Wise Park 5F", url: "https://map.naver.com/p/search/%EB%B2%A8%EC%95%84%EB%AF%B8%20%EB%A5%B4%EB%85%B8%EB%B3%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20176" },
-          { id: "v2-m17", name: "WITHMUU AK PLAZA 弘大店", sub: "14:00 B 組｜IVE / BABYMONSTER / aespa", kpop: true, url: "https://map.naver.com/p/search/%EC%9C%84%EB%93%9C%EB%AE%A4%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80%EC%A0%90" },
-          { id: "v2-m18", name: "烏達里家醬蟹弘大店", sub: "17:00 晚餐｜營業 10:00–23:00", url: "https://map.naver.com/p/search/%EC%98%A4%EB%8B%A4%EB%A6%AC%EC%A7%91%20%EA%B0%84%EC%9E%A5%EA%B2%8C%EC%9E%A5%20%ED%99%8D%EB%8C%80%EC%A0%90" }
+          { id: "m14", name: "로이로이 royroy 義大利麵", sub: "延南洞｜11:30 午餐", naver: "https://map.naver.com/p/search/%EB%A1%9C%EC%9D%B4%EB%A1%9C%EC%9D%B4%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EB%8F%99%EA%B5%90%EB%A1%9C38%EA%B8%B8%2030", gmap: "https://www.google.com/maps/search/?api=1&query=30+Donggyo-ro+38-gil+Mapo-gu+Seoul" },
+          { id: "m15", name: "Chaakan 鞋店弘大旗艦店", sub: "1/22 沒逛到才去｜12:00–22:00", naver: "https://map.naver.com/p/search/%EC%B0%A9%ED%95%9C%EA%B5%AC%EB%91%90%20%ED%99%8D%EB%8C%80%20%ED%94%8C%EB%9E%98%EA%B7%B8%EC%89%BD%20%EC%8A%A4%ED%86%A0%EC%96%B4", gmap: "https://www.google.com/maps/search/?api=1&query=Chaakan+Shoes+Hongdae+25+Wausan-ro+29ba-gil+Seoul" },
+          { id: "m16", name: "Belle Amie Renovo 弘大麗諾芙皮膚科", sub: "14:00 A 組｜Wise Park 5F", naver: "https://map.naver.com/p/search/%EB%B2%A8%EC%95%84%EB%AF%B8%20%EB%A5%B4%EB%85%B8%EB%B3%B4%20%ED%99%8D%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20176", gmap: "https://www.google.com/maps/search/?api=1&query=176+Yanghwa-ro+Mapo-gu+Seoul" },
+          { id: "m17", name: "WITHMUU AK PLAZA 弘大店", sub: "14:00 B 組｜IVE / BABYMONSTER / aespa", kpop: true, naver: "https://map.naver.com/p/search/%EC%9C%84%EB%93%9C%EB%AE%A4%20AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80%EC%A0%90", gmap: "https://www.google.com/maps/search/?api=1&query=AK+PLAZA+Hongdae+188+Yanghwa-ro+Seoul" },
+          { id: "m18", name: "烏達里家醬蟹弘大店", sub: "17:00 晚餐｜營業 10:00–23:00", naver: "https://map.naver.com/p/search/%EC%98%A4%EB%8B%A4%EB%A6%AC%EC%A7%91%20%EA%B0%84%EC%9E%A5%EA%B2%8C%EC%9E%A5%20%ED%99%8D%EB%8C%80%EC%A0%90", gmap: "https://www.google.com/maps/search/?api=1&query=Odarijip+Hongdae+36+Jandari-ro+6-gil+Seoul" }
         ]
       },
       {
         title: "💜 備用追星地點（WITHMUU 買不到再啟用）",
         items: [
-          { id: "v2-m19", name: "theSameE 明洞店（備用）", sub: "BABYMONSTER｜T. Avenue 4F", kpop: true, url: "https://map.naver.com/p/search/%EB%8D%94%EC%84%B8%EC%9E%84%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2060" },
-          { id: "v2-m20", name: "theSameE 合井店（備用）", sub: "BABYMONSTER｜合井站 8 號出口", kpop: true, url: "https://map.naver.com/p/search/theSameE%20%ED%95%A9%EC%A0%95" }
+          { id: "m19", name: "theSameE 明洞店（備用）", sub: "BABYMONSTER｜T. Avenue 4F", kpop: true, naver: "https://map.naver.com/p/search/%EB%8D%94%EC%84%B8%EC%9E%84%20%EB%AA%85%EB%8F%99%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2060", gmap: "https://www.google.com/maps/search/?api=1&query=60+Myeongdong-gil+Jung-gu+Seoul" },
+          { id: "m20", name: "theSameE 合井店（備用）", sub: "BABYMONSTER｜合井站 8 號出口", kpop: true, naver: "https://map.naver.com/p/search/theSameE%20%ED%95%A9%EC%A0%95", gmap: "https://www.google.com/maps/search/?api=1&query=theSameE+Hapjeong+6-3+Huiujeong-ro+1-gil+Seoul" }
         ]
       }
     ];
@@ -2045,26 +2618,29 @@
         card.className = "map-card filterable";
         if (item.kpop) card.dataset.kpop = "true";
         card.innerHTML = `
-          <label class="map-card-left" style="cursor:pointer;">
+          <label class="map-card-top" style="cursor:pointer;">
             <input type="checkbox" data-map-id="${item.id}" />
             <div>
               <div class="map-name">${item.name}</div>
               <div class="map-sub">${item.sub}</div>
             </div>
           </label>
-          <a class="btn-naver" target="_blank" rel="noopener" href="${item.url}">開啟</a>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="btn-gmap" target="_blank" rel="noopener" href="${item.gmap}">🗺️ Google 地圖</a>
+            <a class="btn-naver" target="_blank" rel="noopener" href="${item.naver}">📍 NAVER Map</a>
+          </div>
         `;
         grid.appendChild(card);
       });
       mapContainer.appendChild(wrap);
     });
 
-    // 3. Tab Switching
-    const tabs = document.querySelectorAll(".tab-btn");
+    // 3. Tab Switching + URL Hash Support
+    const tabs = document.querySelectorAll(".tab-btn[data-tab]");
     const panels = document.querySelectorAll(".panel");
     const dayPanels = document.querySelectorAll(".day-panel");
 
-    function switchTab(tabName) {
+    function switchTab(tabName, shouldScroll = true) {
       tabs.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
       panels.forEach(p => p.classList.remove("active"));
 
@@ -2074,8 +2650,17 @@
         const target = document.getElementById("panel-" + tabName);
         if (target) target.classList.add("active");
       }
+
+      if (history.replaceState) {
+        history.replaceState(null, "", "#" + tabName);
+      }
       applyFilters();
-      window.scrollTo({ top: document.querySelector(".nav-wrap").offsetTop - 2, behavior: "smooth" });
+      if (shouldScroll) {
+        const navTop = document.querySelector(".nav-wrap").offsetTop;
+        if (window.scrollY > navTop) {
+          window.scrollTo({ top: navTop - 2, behavior: "smooth" });
+        }
+      }
     }
 
     tabs.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -2126,22 +2711,16 @@
       applyFilters();
     });
 
-    // 5. Persistent Checkboxes (localStorage)
-    const STORAGE_KEY = "seoul_trip_2027_checks_v2";
+    // 5. Persistent Checkboxes
+    const CHECK_STORAGE_KEY = "seoul_journal_2027_checks_v3";
     let savedChecks = {};
-    try {
-      savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (e) {
-      savedChecks = {};
-    }
+    try { savedChecks = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || "{}"); } catch (e) {}
 
     function saveChecks() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
-      } catch (e) {}
+      try { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(savedChecks)); } catch (e) {}
     }
 
-    function updateProgress() {
+    function updateCheckProgress() {
       const todoBoxes = document.querySelectorAll('#todoList input[type="checkbox"]');
       const todoDone = [...todoBoxes].filter(b => b.checked).length;
       document.getElementById("todoCounter").textContent = `${todoDone} / ${todoBoxes.length} 完成`;
@@ -2168,7 +2747,7 @@
         savedChecks[id] = box.checked;
         box.closest(".check-item").classList.toggle("checked", box.checked);
         saveChecks();
-        updateProgress();
+        updateCheckProgress();
       });
     });
 
@@ -2178,13 +2757,203 @@
       box.addEventListener("change", () => {
         savedChecks[id] = box.checked;
         saveChecks();
-        updateProgress();
+        updateCheckProgress();
       });
     });
+    updateCheckProgress();
 
-    updateProgress();
+    // 6. Interactive Budget Tracker
+    const BUDGET_STORAGE_KEY = "seoul_journal_2027_budget_v1";
+    const DEFAULT_BUDGET = {
+      rate: 44,
+      items: [
+        { id: "b1", cat: "交通", name: "愛寶樂園往返穿梭巴士（4 人｜BKR418052）", status: "已訂", cur: "TWD", amount: 1624 },
+        { id: "b2", cat: "門票行程", name: "愛寶樂園純門票（2 大 2 小｜1/4 比價）", status: "預估", cur: "TWD", amount: 3600 },
+        { id: "b3", cat: "門票行程", name: "Eobi 冰谷＋南怡島一日遊（QNZ093834｜填入實付）", status: "已訂", cur: "TWD", amount: 0 },
+        { id: "b4", cat: "交通", name: "仁川機場接機＋送機廂型車（CEF965186 / AJB725344）", status: "已訂", cur: "TWD", amount: 0 },
+        { id: "b5", cat: "住宿", name: "Hotel The Botanik Sewoon Myeongdong（4 晚 4 人房）", status: "已訂", cur: "TWD", amount: 0 },
+        { id: "b6", cat: "交通", name: "市區地鐵／計程車＋T-money / NAMANE 儲值", status: "預估", cur: "KRW", amount: 100000 },
+        { id: "b7", cat: "餐飲", name: "Day 1：樓下 BBQ 炸雞＋樂天超市美食街晚餐", status: "預估", cur: "KRW", amount: 95000 },
+        { id: "b8", cat: "餐飲", name: "Day 2：愛寶園區餐飲＋柳家起士雞排晚餐", status: "預估", cur: "KRW", amount: 115000 },
+        { id: "b9", cat: "餐飲", name: "Day 3：南怡島午餐自理＋Puradak 炸雞明洞店", status: "預估", cur: "KRW", amount: 110000 },
+        { id: "b10", cat: "餐飲", name: "Day 4：royroy 義大利麵＋烏達里家醬蟹弘大店", status: "預估", cur: "KRW", amount: 175000 },
+        { id: "b11", cat: "購物追星", name: "明洞 MIMILINE / Chaakan / 大創 / 樂天超市採買", status: "預估", cur: "KRW", amount: 250000 },
+        { id: "b12", cat: "購物追星", name: "弘大 WITHMUU 追星周邊＋Belle Amie 做臉", status: "預估", cur: "KRW", amount: 300000 }
+      ]
+    };
 
-    // 6. Copy to Clipboard with Toast
+    let budgetData;
+    try {
+      const raw = localStorage.getItem(BUDGET_STORAGE_KEY);
+      budgetData = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_BUDGET));
+    } catch (e) {
+      budgetData = JSON.parse(JSON.stringify(DEFAULT_BUDGET));
+    }
+
+    function saveBudget() {
+      try { localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(budgetData)); } catch (e) {}
+    }
+
+    function toTwd(item) {
+      const amt = Number(item.amount) || 0;
+      return item.cur === "TWD" ? amt : Math.round(amt / (Number(budgetData.rate) || 44));
+    }
+
+    function formatNum(n) {
+      return Math.round(n).toLocaleString("zh-TW");
+    }
+
+    function renderBudget() {
+      const rateInput = document.getElementById("rateInput");
+      rateInput.value = budgetData.rate;
+      const tbody = document.getElementById("budgetTbody");
+      tbody.innerHTML = "";
+
+      let totalTwd = 0;
+      let paidTwd = 0;
+      let paidCount = 0;
+      let estTwd = 0;
+      const catTotals = {};
+
+      budgetData.items.forEach((item, idx) => {
+        const twd = toTwd(item);
+        totalTwd += twd;
+        if (item.status === "已訂" || item.status === "已付") {
+          paidTwd += twd;
+          paidCount++;
+        } else {
+          estTwd += twd;
+        }
+        catTotals[item.cat] = (catTotals[item.cat] || 0) + twd;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="badge badge-info">${item.cat}</span></td>
+          <td style="font-weight:500;">${item.name}</td>
+          <td>
+            <select class="budget-select" data-field="status" data-idx="${idx}">
+              <option value="預估" ${item.status === "預估" ? "selected" : ""}>預估</option>
+              <option value="已訂" ${item.status === "已訂" ? "selected" : ""}>已訂</option>
+              <option value="已付" ${item.status === "已付" ? "selected" : ""}>已付</option>
+            </select>
+          </td>
+          <td>
+            <select class="budget-select" data-field="cur" data-idx="${idx}">
+              <option value="TWD" ${item.cur === "TWD" ? "selected" : ""}>TWD</option>
+              <option value="KRW" ${item.cur === "KRW" ? "selected" : ""}>KRW</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" class="budget-input-num" data-field="amount" data-idx="${idx}" value="${item.amount}" min="0" />
+          </td>
+          <td style="font-weight:700;color:var(--ink);">NT$${formatNum(twd)}</td>
+          <td><button type="button" class="budget-del" data-del="${idx}" title="刪除此項">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("kpiTotalTwd").textContent = "NT$" + formatNum(totalTwd);
+      document.getElementById("kpiPerPerson").textContent = "平均每人約 NT$" + formatNum(totalTwd / 4);
+      document.getElementById("kpiPaidTwd").textContent = "NT$" + formatNum(paidTwd);
+      document.getElementById("kpiPaidCount").textContent = `${paidCount} 筆已確認（可於下方補填已訂金額）`;
+      document.getElementById("kpiEstTwd").textContent = "NT$" + formatNum(estTwd);
+      document.getElementById("kpiEstKrw").textContent = `約 ₩${formatNum(estTwd * (Number(budgetData.rate) || 44))} 韓元`;
+
+      // Render Category Bars
+      const catBars = document.getElementById("catBars");
+      catBars.innerHTML = "";
+      const colors = {
+        "餐飲": "#c86446",
+        "交通": "#487091",
+        "門票行程": "#496b5c",
+        "購物追星": "#7b5da6",
+        "住宿": "#b97a26",
+        "其他": "#8d7b6d"
+      };
+      Object.entries(catTotals)
+        .filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([cat, val]) => {
+          const pct = totalTwd > 0 ? Math.round((val / totalTwd) * 100) : 0;
+          const row = document.createElement("div");
+          row.className = "cat-bar-row";
+          row.innerHTML = `
+            <span style="font-weight:600;color:var(--ink-muted);">${cat}</span>
+            <div class="cat-track"><div class="cat-fill" style="width:${pct}%;background:${colors[cat] || '#496b5c'};"></div></div>
+            <span style="text-align:right;font-weight:700;">NT$${formatNum(val)}</span>
+          `;
+          catBars.appendChild(row);
+        });
+
+      // Bind inline editors
+      tbody.querySelectorAll("[data-field]").forEach(el => {
+        el.addEventListener("change", () => {
+          const i = Number(el.dataset.idx);
+          const f = el.dataset.field;
+          budgetData.items[i][f] = f === "amount" ? Number(el.value) || 0 : el.value;
+          saveBudget();
+          renderBudget();
+        });
+      });
+
+      tbody.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          budgetData.items.splice(Number(btn.dataset.del), 1);
+          saveBudget();
+          renderBudget();
+          showToast("已移除該筆預算項目");
+        });
+      });
+    }
+
+    document.getElementById("rateInput").addEventListener("change", e => {
+      const r = Number(e.target.value);
+      if (r > 0) {
+        budgetData.rate = r;
+        saveBudget();
+        renderBudget();
+      }
+    });
+
+    document.getElementById("addBudgetForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const amount = Number(document.getElementById("newAmt").value) || 0;
+      if (!name) return;
+      budgetData.items.push({
+        id: "b" + Date.now(),
+        cat: document.getElementById("newCat").value,
+        name,
+        status: document.getElementById("newStatus").value,
+        cur: document.getElementById("newCur").value,
+        amount
+      });
+      document.getElementById("newName").value = "";
+      document.getElementById("newAmt").value = "";
+      saveBudget();
+      renderBudget();
+      showToast("已新增預算項目：" + name);
+    });
+
+    document.getElementById("resetBudgetBtn").addEventListener("click", () => {
+      budgetData = JSON.parse(JSON.stringify(DEFAULT_BUDGET));
+      saveBudget();
+      renderBudget();
+      showToast("已重設為預設預算表");
+    });
+
+    renderBudget();
+
+    // Initial hash check (after all DOM refs and budget tracker are initialized)
+    (function initHashTab() {
+      const h = (location.hash || "").replace("#", "");
+      const valid = ["overview", "day1", "day2", "day3", "day4", "day5", "all", "checklist", "maps"];
+      if (valid.includes(h)) {
+        switchTab(h, false);
+      }
+    })();
+
+    // 7. Copy to Clipboard with Toast
     const toast = document.getElementById("toast");
     let toastTimer = null;
 
@@ -2195,7 +2964,7 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    document.querySelectorAll(".btn-copy").forEach(btn => {
+    document.querySelectorAll(".btn-copy[data-copy]").forEach(btn => {
       btn.addEventListener("click", async () => {
         const text = btn.dataset.copy;
         try {
